@@ -35,9 +35,17 @@ export const wagmiChains = [
   ...(activeChain.id === localChain.id ? [] : [localChain]),
 ] as [Chain, ...Chain[]];
 
+/**
+ * Requests issued within one 16ms window travel as a single JSON-RPC batch
+ * (one HTTP POST; the /api/rpc proxy forwards arrays). On a chain without
+ * multicall3 — the local node — this is what keeps a many-read poll from
+ * becoming a hundred HTTP round-trips.
+ */
+const TRANSPORT_BATCH = { batch: { wait: 16 } } as const;
+
 export const wagmiTransports = {
-  [activeChain.id]: http(transportUrl || undefined),
-  [localChain.id]: http(transportUrl || 'http://127.0.0.1:8545'),
+  [activeChain.id]: http(transportUrl || undefined, TRANSPORT_BATCH),
+  [localChain.id]: http(transportUrl || 'http://127.0.0.1:8545', TRANSPORT_BATCH),
 };
 
 /**
