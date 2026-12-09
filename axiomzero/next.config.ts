@@ -23,6 +23,10 @@ function rotationRemotePatterns(): RemotePattern[] {
     process.env.NEXT_PUBLIC_COSMIC_SIGNATURE_API_URLS,
     process.env.COSMIC_SIGNATURE_API_URL,
     process.env.NEXT_PUBLIC_COSMIC_SIGNATURE_API_URL,
+    // Mirror the built-in rotation defaults in src/lib/server-rotation.ts:
+    // with no API origins configured, token media still comes from these.
+    "https://api.randomwalknft.com:1443",
+    "https://a1.cosmicsignature.com,https://a2.cosmicsignature.com",
   ]
     .filter(Boolean)
     .join(",");
