@@ -46,3 +46,22 @@ export function checkId(id: number) {
   if (!Number.isSafeInteger(id) || id < 0)
     throw new RangeError("Invalid token or page number.");
 }
+
+/**
+ * Finds a lot's bid by its chronological position (1 is the opening bid)
+ * in a newest-first history, together with the bid it raised and the bid
+ * that later outdid it. Null when the position does not exist; the last
+ * confirmed bid resolves with no `raisedBy`.
+ */
+export function resolveBidAt<T>(bidsNewestFirst: readonly T[], seq: number) {
+  const count = bidsNewestFirst.length;
+  if (!Number.isSafeInteger(seq) || seq < 1 || seq > count) return null;
+  const at = (position: number) => bidsNewestFirst[count - position];
+  return {
+    bid: at(seq),
+    seq,
+    count,
+    previous: seq > 1 ? { bid: at(seq - 1), seq: seq - 1 } : null,
+    raisedBy: seq < count ? { bid: at(seq + 1), seq: seq + 1 } : null,
+  };
+}

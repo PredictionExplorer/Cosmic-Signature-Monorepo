@@ -34,6 +34,7 @@ const mocks = vi.hoisted(() => ({
   readOpenLots: vi.fn(),
   wallet: vi.fn(),
   history: vi.fn(),
+  lotBids: vi.fn(),
   submit: vi.fn(),
   notFound: vi.fn(() => {
     throw Error("NOT_FOUND");
@@ -58,6 +59,7 @@ vi.mock("@/lib/auctions/client", () => ({
   readOpenLots: mocks.readOpenLots,
   readWalletActivity: mocks.wallet,
   readBidHistory: mocks.history,
+  readLotBids: mocks.lotBids,
 }));
 vi.mock("@/lib/auctions/actions", async () => {
   const actual = await vi.importActual<typeof import("@/lib/auctions/actions")>(
@@ -83,6 +85,10 @@ import { AuctionLotView, remaining } from "@/components/auctions/auction-lot";
 import { AuctionAccount } from "@/components/auctions/auction-account";
 import { AuctionHistory } from "@/components/auctions/auction-history";
 import {
+  AuctionBidView,
+  raisePercent,
+} from "@/components/auctions/auction-bid";
+import {
   AuctionNav,
   CataloguePagination,
   pageNumber,
@@ -100,6 +106,9 @@ import type { AuctionLot } from "@/lib/auctions/types";
 import CataloguePage from "@/app/auctions/page";
 import CollectorPage from "@/app/auctions/account/page";
 import LotPage, { generateMetadata } from "@/app/auctions/[tokenId]/page";
+import BidPage, {
+  generateMetadata as bidMetadata,
+} from "@/app/auctions/[tokenId]/bid/[seq]/page";
 import LoadingAuctions from "@/app/auctions/loading";
 import AuctionReadError from "@/app/auctions/error";
 
@@ -694,9 +703,21 @@ it("distinguishes empty, out-of-range, and unavailable wallet activity", async (
   view.rerender(<AuctionAccount page={4} />);
   await screen.findByText(/No cycle on this page/);
 });
-it("reads bid history newest-first and follows an empty block range", async () => {
+it("reads bid history newest-first and numbers bids once fully loaded", async () => {
   mocks.history
-    .mockResolvedValueOnce({ bids: [], nextBeforeBlock: 30n })
+    .mockResolvedValueOnce({
+      bids: [
+        {
+          amount: 44n,
+          hash,
+          bidder,
+          endAt: 10n,
+          blockNumber: 25n,
+          logIndex: 0,
+        },
+      ],
+      nextBeforeBlock: 30n,
+    })
     .mockResolvedValue({
       bids: [
         {
@@ -715,9 +736,19 @@ it("reads bid history newest-first and follows an empty block range", async () =
     /Reading confirmed bids/,
   );
   const more = await screen.findByRole("button", { name: "Load older blocks" });
+  // A bid's permanent number is unknown until the opening bid is loaded.
+  expect(screen.queryByRole("link", { name: /^Bid \d/ })).toBeNull();
   fireEvent.click(more);
   await screen.findByRole("link", { name: "Block 20" });
   expect(mocks.history).toHaveBeenCalledWith(20, 30n);
+  expect(screen.getByRole("link", { name: "Bid 2" })).toHaveAttribute(
+    "href",
+    "/auctions/20/bid/2",
+  );
+  expect(screen.getByRole("link", { name: "Bid 1" })).toHaveAttribute(
+    "href",
+    "/auctions/20/bid/1",
+  );
 });
 it("offers retry when bid history is unavailable", async () => {
   mocks.history.mockRejectedValue(new Error("rpc"));
@@ -864,4 +895,134 @@ it("keeps the last verified catalogue visible while retrying a failed live updat
   fireEvent.click(screen.getByText("Refresh catalogue"));
   await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
   expect(screen.getByText(/first sale opens/)).toBeVisible();
+});
+
+const permanentBid = (
+  amount: bigint,
+  block: number,
+  more: Record<string, unknown> = {},
+) => ({
+  nftId: 20n,
+  roundNum: 4n,
+  bidder,
+  amount,
+  ethPaid: amount,
+  endAt: 1700000500n,
+  blockNumber: BigInt(block),
+  logIndex: 0,
+  hash,
+  timestamp: 1700000000n + BigInt(block),
+  ...more,
+});
+const lotBidsData = (settled = false) => ({
+  bids: [
+    permanentBid(parseEther("0.00121"), 7),
+    permanentBid(parseEther("0.0011"), 5, {
+      ethPaid: parseEther("0.0001"),
+      bidder: other,
+    }),
+    permanentBid(parseEther("0.001"), 3),
+  ],
+  record: { ...lot, registered: true, settled },
+  blockNumber: 9n,
+  blockTime: 1700000700n,
+});
+
+it("hides raise percentages when the amounts do not describe a raise", () => {
+  expect(raisePercent(10n, 0n)).toBeNull();
+  expect(raisePercent(10n, 10n)).toBeNull();
+  expect(raisePercent(11n, 10n)).toBe("10.00%");
+});
+
+it("renders a permanent bid record with neighbours, raise and funding", async () => {
+  mocks.lotBids.mockResolvedValue(lotBidsData());
+  const view = renderApp(<AuctionBidView tokenId={20} seq={2} />);
+  expect(screen.getByRole("status")).toHaveTextContent(
+    /Reading confirmed bids/,
+  );
+  await screen.findByRole("heading", { name: "Bid 2 of 3" });
+  const text = () => view.container.textContent ?? "";
+  expect(text()).toContain("during cycle 4");
+  expect(text()).toContain("Standing: Later outbid.");
+  expect(text()).toContain("by 10.00%");
+  expect(text()).toContain("ETH sent with this bid");
+  expect(screen.getByRole("link", { name: "bid 1" })).toHaveAttribute(
+    "href",
+    "/auctions/20/bid/1",
+  );
+  expect(screen.getByRole("link", { name: "bid 3" })).toHaveAttribute(
+    "href",
+    "/auctions/20/bid/3",
+  );
+  expect(screen.getByRole("link", { name: "View the full auction" }))
+    .toHaveAttribute("href", "/auctions/20");
+  view.rerender(<AuctionBidView tokenId={20} seq={1} />);
+  await screen.findByRole("heading", { name: "Bid 1 of 3" });
+  expect(text()).toContain("Opening bid of this auction.");
+  expect(text()).not.toContain("ETH sent with this bid");
+  expect(screen.getByRole("link", { name: "bid 2" })).toBeVisible();
+  view.rerender(<AuctionBidView tokenId={20} seq={3} />);
+  await screen.findByRole("heading", { name: "Bid 3 of 3" });
+  expect(text()).toContain("Standing: Current leading bid.");
+  expect(screen.queryByText(/Outdone by/)).toBeNull();
+});
+
+it("marks the final bid of a settled auction as the winning bid", async () => {
+  mocks.lotBids.mockResolvedValue(lotBidsData(true));
+  const view = renderApp(<AuctionBidView tokenId={20} seq={3} />);
+  await screen.findByRole("heading", { name: "Bid 3 of 3" });
+  expect(view.container.textContent).toContain("Standing: Won the auction.");
+});
+
+it("explains positions beyond the record and retries unavailable reads", async () => {
+  mocks.lotBids.mockResolvedValue(lotBidsData());
+  const view = renderApp(<AuctionBidView tokenId={20} seq={5} />);
+  await screen.findByText(/there is no bid 5/);
+  expect(screen.getByRole("heading", { name: "Bid 5" })).toBeVisible();
+  expect(view.container.textContent).toContain(
+    "This auction has 3 confirmed bids; there is no bid 5.",
+  );
+  expect(screen.getByRole("link", { name: "View the full auction" }))
+    .toHaveAttribute("href", "/auctions/20");
+  mocks.lotBids.mockRejectedValue(new Error("rpc"));
+  view.rerender(<AuctionBidView tokenId={21} seq={1} />);
+  await screen.findByRole("alert");
+  const calls = mocks.lotBids.mock.calls.length;
+  mocks.lotBids.mockResolvedValue(null);
+  fireEvent.click(screen.getByText("Try again"));
+  await waitFor(() =>
+    expect(mocks.lotBids.mock.calls.length).toBeGreaterThan(calls),
+  );
+  // An unknown lot keeps the honest failure notice rather than a bid.
+  expect(await screen.findByRole("alert")).toBeVisible();
+});
+
+it("serves bid permalinks only for well-formed, known lots", async () => {
+  mocks.lotBids.mockResolvedValue(lotBidsData());
+  for (const seq of ["0", "01", "1.5", "-2", "x"])
+    await expect(
+      BidPage({ params: Promise.resolve({ tokenId: "20", seq }) }),
+    ).rejects.toThrow("NOT_FOUND");
+  await expect(
+    BidPage({ params: Promise.resolve({ tokenId: "007", seq: "1" }) }),
+  ).rejects.toThrow("NOT_FOUND");
+  mocks.config.enabled = false;
+  await expect(
+    BidPage({ params: Promise.resolve({ tokenId: "20", seq: "1" }) }),
+  ).rejects.toThrow("NOT_FOUND");
+  mocks.config.enabled = true;
+  mocks.readLot.mockResolvedValueOnce(null);
+  await expect(
+    BidPage({ params: Promise.resolve({ tokenId: "20", seq: "1" }) }),
+  ).rejects.toThrow("NOT_FOUND");
+  expect(
+    (await bidMetadata({ params: Promise.resolve({ tokenId: "20", seq: "2" }) }))
+      .title,
+  ).toContain("Bid 2");
+  renderApp(await BidPage({ params: Promise.resolve({ tokenId: "20", seq: "2" }) }));
+  expect(
+    screen.getByRole("heading", { name: "Bid 2 · Signature #20" }),
+  ).toBeVisible();
+  expect(screen.getByText(/Cycle 4/)).toBeVisible();
+  await screen.findByRole("heading", { name: "Bid 2 of 3" });
 });

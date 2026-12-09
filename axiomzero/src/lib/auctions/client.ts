@@ -385,6 +385,68 @@ export async function readBidHistory(tokenId: number, beforeBlock?: bigint) {
   return { bids, nextBeforeBlock };
 }
 
+// A permalink names a bid by its position in the lot's full record, so the
+// whole log is walked under one verified snapshot. One lot's bids stay few
+// (each must raise the price 10% within a 48-hour window); the work is in
+// the block-range walking, which eventPage already paces and narrows.
+export async function readLotBids(tokenId: number) {
+  checkId(tokenId);
+  const snapshot = await verifiedSnapshot();
+  const id = BigInt(tokenId);
+  let record: LotRecord;
+  try {
+    record = await readRecord(snapshot, id);
+  } catch (error) {
+    if (isUnknownAuction(error, id)) return null;
+    throw error;
+  }
+  const read = (fromBlock: bigint, toBlock: bigint) =>
+    client.getLogs({
+      address: snapshot.base.address,
+      event: bidEvent,
+      args: { nftId: id },
+      strict: true,
+      fromBlock,
+      toBlock,
+    });
+  let page = await eventPage(
+    snapshot.deploymentBlock,
+    snapshot.blockNumber,
+    undefined,
+    read,
+  );
+  const rows = [...page.rows];
+  while (page.nextBeforeBlock !== null) {
+    page = await eventPage(
+      snapshot.deploymentBlock,
+      snapshot.blockNumber,
+      page.nextBeforeBlock,
+      read,
+    );
+    rows.push(...page.rows);
+  }
+  const accepted = rows.filter((row) => !row.removed);
+  const blocks = await Promise.all(
+    [...new Set(accepted.map((row) => row.blockNumber))].map(
+      async (blockNumber) => {
+        const block = await client.getBlock({ blockNumber });
+        return [blockNumber, block.timestamp] as const;
+      },
+    ),
+  );
+  const times = new Map(blocks);
+  const bids = accepted
+    .map((row) => ({
+      ...row.args,
+      blockNumber: row.blockNumber,
+      logIndex: row.logIndex,
+      hash: row.transactionHash,
+      timestamp: times.get(row.blockNumber)!,
+    }))
+    .sort(newest);
+  return { bids, record, ...stamp(snapshot) };
+}
+
 export async function readAuctionSales(beforeBlock?: bigint, tokenId?: number) {
   if (tokenId !== undefined) checkId(tokenId);
   const snapshot = await verifiedSnapshot();

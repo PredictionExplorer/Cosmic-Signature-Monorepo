@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { readBidHistory } from "@/lib/auctions/client";
 import { shortenAddress } from "@/lib/utils";
@@ -21,6 +22,9 @@ export function AuctionHistory({ tokenId }: { tokenId: number }) {
     retry: 1,
   });
   const bids = history.data?.pages.flatMap((page) => page.bids) ?? [];
+  // A bid's permanent number counts from the opening bid, which is only
+  // known once every block range down to the deployment has been loaded.
+  const numbered = history.isSuccess && !history.hasNextPage;
   return (
     <section className={styles.history} aria-labelledby="history-title">
       <h2 id="history-title">Bid history</h2>
@@ -35,11 +39,22 @@ export function AuctionHistory({ tokenId }: { tokenId: number }) {
       )}
       {bids.length > 0 ? (
         <ol className={styles.bidList}>
-          {bids.map((bid) => (
+          {bids.map((bid, index) => (
             <li key={`${bid.hash}-${bid.logIndex}`}>
               <div>
                 <strong title={bid.bidder}>{shortenAddress(bid.bidder)}</strong>
                 <span>
+                  {numbered && (
+                    <>
+                      <Link
+                        className={styles.textLink}
+                        href={`/auctions/${tokenId}/bid/${bids.length - index}`}
+                      >
+                        Bid {bids.length - index}
+                      </Link>
+                      {" · "}
+                    </>
+                  )}
                   <ChainLink hash={bid.hash}>
                     Block {String(bid.blockNumber)}
                   </ChainLink>

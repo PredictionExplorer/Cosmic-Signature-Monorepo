@@ -16,6 +16,7 @@ import {
   readBatch,
   readBidHistory,
   readLot,
+  readLotBids,
   readOpenLots,
   readWalletActivity,
   verifiedSnapshot,
@@ -24,6 +25,7 @@ import {
   bidFunding,
   parseEthInput,
   phaseOf,
+  resolveBidAt,
   type AuctionLot,
 } from "@/lib/auctions/types";
 import {
@@ -686,5 +688,93 @@ describe("wallet replacement and recovery", () => {
     mocks.wallet.getAddresses.mockResolvedValueOnce([]);
     await expect(act()).rejects.toThrow("account or network");
     expect(mocks.client.call).not.toHaveBeenCalled();
+  });
+});
+
+describe("bid permalinks", () => {
+  it("resolves a bid by its chronological position with both neighbours", () => {
+    const bids = ["third", "second", "first"]; // newest-first, as read
+    expect(resolveBidAt([], 1)).toBeNull();
+    expect(resolveBidAt(bids, 0)).toBeNull();
+    expect(resolveBidAt(bids, 4)).toBeNull();
+    expect(resolveBidAt(bids, 1.5)).toBeNull();
+    expect(resolveBidAt(bids, 1)).toEqual({
+      bid: "first",
+      seq: 1,
+      count: 3,
+      previous: null,
+      raisedBy: { bid: "second", seq: 2 },
+    });
+    expect(resolveBidAt(bids, 2)).toEqual({
+      bid: "second",
+      seq: 2,
+      count: 3,
+      previous: { bid: "first", seq: 1 },
+      raisedBy: { bid: "third", seq: 3 },
+    });
+    expect(resolveBidAt(bids, 3)).toEqual({
+      bid: "third",
+      seq: 3,
+      count: 3,
+      previous: { bid: "second", seq: 2 },
+      raisedBy: null,
+    });
+  });
+  it("walks every indexed block range for the lot record and stamps block times", async () => {
+    mocks.client.getBlock.mockResolvedValue({
+      number: 2_000_000n,
+      timestamp: 120n,
+    });
+    const row = (blockNumber: bigint, logIndex: number, removed = false) => ({
+      args: {
+        nftId: 16n,
+        roundNum: 2n,
+        amount: opening,
+        ethPaid: opening,
+        bidder: holder,
+        endAt: 500n,
+      },
+      blockNumber,
+      transactionHash: hash,
+      logIndex,
+      removed,
+    });
+    mocks.client.getLogs
+      .mockResolvedValueOnce([row(1_500_000n, 1)])
+      .mockResolvedValueOnce([row(4n, 1), row(4n, 2, true)]);
+    const result = await readLotBids(16);
+    expect(mocks.client.getLogs).toHaveBeenCalledTimes(2);
+    expect(result?.bids.map((bid) => bid.blockNumber)).toEqual([
+      1_500_000n,
+      4n,
+    ]);
+    expect(result?.bids[0]).toMatchObject({
+      timestamp: 120n,
+      hash,
+      bidder: holder,
+    });
+    expect(result?.record.settled).toBe(false);
+    expect(result?.blockNumber).toBe(2_000_000n);
+  });
+  it("reports an unknown lot as absent without hiding provider failures", async () => {
+    mocks.client.getLogs.mockResolvedValue([]);
+    mocks.client.readContract.mockImplementation((call) => {
+      if (call.functionName === "getAuction")
+        throw new BaseError("read failed", {
+          cause: new ContractFunctionRevertedError({
+            abi: auctionAbi,
+            functionName: "getAuction",
+            data: encodeErrorResult({
+              abi: auctionAbi,
+              errorName: "UnknownAuction",
+              args: [16n],
+            }),
+          }),
+        });
+      return read(call);
+    });
+    expect(await readLotBids(16)).toBeNull();
+    await expect(readLotBids(3)).rejects.toThrow();
+    await expect(readLotBids(-1)).rejects.toThrow("Invalid token");
   });
 });
