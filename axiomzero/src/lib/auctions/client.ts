@@ -356,8 +356,10 @@ function newest<T extends { blockNumber: bigint; logIndex: number }>(
   return a.blockNumber > b.blockNumber ? -1 : 1;
 }
 
-export async function readBidHistory(tokenId: number, beforeBlock?: bigint) {
-  checkId(tokenId);
+async function placedBidPage(
+  args: { nftId?: bigint; bidder?: Address },
+  beforeBlock?: bigint,
+) {
   const snapshot = await verifiedSnapshot();
   const { rows, nextBeforeBlock } = await eventPage(
     snapshot.deploymentBlock,
@@ -367,7 +369,7 @@ export async function readBidHistory(tokenId: number, beforeBlock?: bigint) {
       client.getLogs({
         address: snapshot.base.address,
         event: bidEvent,
-        args: { nftId: BigInt(tokenId) },
+        args,
         strict: true,
         fromBlock,
         toBlock,
@@ -383,6 +385,17 @@ export async function readBidHistory(tokenId: number, beforeBlock?: bigint) {
     }))
     .sort(newest);
   return { bids, nextBeforeBlock };
+}
+
+export async function readBidHistory(tokenId: number, beforeBlock?: bigint) {
+  checkId(tokenId);
+  return placedBidPage({ nftId: BigInt(tokenId) }, beforeBlock);
+}
+
+// The bidder is an indexed event topic, so one wallet's bids across every
+// lot page out of the same verified log just like a single lot's history.
+export async function readBidderHistory(bidder: Address, beforeBlock?: bigint) {
+  return placedBidPage({ bidder }, beforeBlock);
 }
 
 // A permalink names a bid by its position in the lot's full record, so the

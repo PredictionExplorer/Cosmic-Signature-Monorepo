@@ -104,7 +104,14 @@ function BidRecord({
       <ol className={styles.bidList}>
         <li>
           <div>
-            <strong title={bid.bidder}>{shortenAddress(bid.bidder)}</strong>
+            <strong title={bid.bidder}>
+              <Link
+                className={styles.textLink}
+                href={`/auctions/collector/${bid.bidder}`}
+              >
+                {shortenAddress(bid.bidder)}
+              </Link>
+            </strong>
             <span>
               <ChainLink hash={bid.hash}>
                 Block {String(bid.blockNumber)}

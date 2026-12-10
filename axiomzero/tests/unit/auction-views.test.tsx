@@ -35,6 +35,7 @@ const mocks = vi.hoisted(() => ({
   wallet: vi.fn(),
   history: vi.fn(),
   lotBids: vi.fn(),
+  collector: vi.fn(),
   submit: vi.fn(),
   notFound: vi.fn(() => {
     throw Error("NOT_FOUND");
@@ -60,6 +61,7 @@ vi.mock("@/lib/auctions/client", () => ({
   readWalletActivity: mocks.wallet,
   readBidHistory: mocks.history,
   readLotBids: mocks.lotBids,
+  readBidderHistory: mocks.collector,
 }));
 vi.mock("@/lib/auctions/actions", async () => {
   const actual = await vi.importActual<typeof import("@/lib/auctions/actions")>(
@@ -88,6 +90,7 @@ import {
   AuctionBidView,
   raisePercent,
 } from "@/components/auctions/auction-bid";
+import { CollectorHistory } from "@/components/auctions/auction-collector";
 import {
   AuctionNav,
   CataloguePagination,
@@ -109,6 +112,9 @@ import LotPage, { generateMetadata } from "@/app/auctions/[tokenId]/page";
 import BidPage, {
   generateMetadata as bidMetadata,
 } from "@/app/auctions/[tokenId]/bid/[seq]/page";
+import CollectorBidsPage, {
+  generateMetadata as collectorMetadata,
+} from "@/app/auctions/collector/[address]/page";
 import LoadingAuctions from "@/app/auctions/loading";
 import AuctionReadError from "@/app/auctions/error";
 
@@ -749,6 +755,8 @@ it("reads bid history newest-first and numbers bids once fully loaded", async ()
     "href",
     "/auctions/20/bid/1",
   );
+  for (const wallet of screen.getAllByRole("link", { name: "0x0000...0001" }))
+    expect(wallet).toHaveAttribute("href", `/auctions/collector/${bidder}`);
 });
 it("offers retry when bid history is unavailable", async () => {
   mocks.history.mockRejectedValue(new Error("rpc"));
@@ -956,6 +964,10 @@ it("renders a permanent bid record with neighbours, raise and funding", async ()
   );
   expect(screen.getByRole("link", { name: "View the full auction" }))
     .toHaveAttribute("href", "/auctions/20");
+  expect(screen.getByRole("link", { name: "0x0000...0002" })).toHaveAttribute(
+    "href",
+    `/auctions/collector/${other}`,
+  );
   view.rerender(<AuctionBidView tokenId={20} seq={1} />);
   await screen.findByRole("heading", { name: "Bid 1 of 3" });
   expect(text()).toContain("Opening bid of this auction.");
@@ -1025,4 +1037,80 @@ it("serves bid permalinks only for well-formed, known lots", async () => {
   ).toBeVisible();
   expect(screen.getByText(/Cycle 4/)).toBeVisible();
   await screen.findByRole("heading", { name: "Bid 2 of 3" });
+});
+
+it("lists a collector's bids across lots with links to each artwork", async () => {
+  mocks.collector
+    .mockResolvedValueOnce({
+      bids: [
+        {
+          nftId: 20n,
+          amount: 44n,
+          hash,
+          bidder,
+          endAt: 10n,
+          blockNumber: 25n,
+          logIndex: 0,
+        },
+      ],
+      nextBeforeBlock: 30n,
+    })
+    .mockResolvedValue({
+      bids: [
+        {
+          nftId: 16n,
+          amount: 40n,
+          hash,
+          bidder,
+          endAt: 10n,
+          blockNumber: 20n,
+          logIndex: 1,
+        },
+      ],
+      nextBeforeBlock: null,
+    });
+  renderApp(<CollectorHistory address={bidder} />);
+  expect(screen.getByRole("status")).toHaveTextContent(
+    /Reading confirmed bids/,
+  );
+  const more = await screen.findByRole("button", { name: "Load older blocks" });
+  expect(screen.getByRole("link", { name: "Signature #20" })).toHaveAttribute(
+    "href",
+    "/auctions/20",
+  );
+  fireEvent.click(more);
+  await screen.findByRole("link", { name: "Signature #16" });
+  expect(mocks.collector).toHaveBeenCalledWith(bidder, 30n);
+});
+
+it("offers retry when a collector's bids are unavailable", async () => {
+  mocks.collector.mockRejectedValue(new Error("rpc"));
+  renderApp(<CollectorHistory address={bidder} />);
+  await screen.findByRole("alert");
+  mocks.collector.mockResolvedValue({ bids: [], nextBeforeBlock: null });
+  fireEvent.click(screen.getByText("Try again"));
+  await screen.findByText(/No bids recorded for this wallet/);
+});
+
+it("serves collector pages only for well-formed wallet addresses", async () => {
+  mocks.collector.mockResolvedValue({ bids: [], nextBeforeBlock: null });
+  const invalid = ["me", "0x123", zeroAddress, `${bidder.slice(0, -1)}G`];
+  for (const address of invalid)
+    await expect(
+      CollectorBidsPage({ params: Promise.resolve({ address }) }),
+    ).rejects.toThrow("NOT_FOUND");
+  mocks.config.enabled = false;
+  await expect(
+    CollectorBidsPage({ params: Promise.resolve({ address: bidder }) }),
+  ).rejects.toThrow("NOT_FOUND");
+  mocks.config.enabled = true;
+  expect(
+    (await collectorMetadata({ params: Promise.resolve({ address: bidder }) }))
+      .title,
+  ).toContain("0x0000...0001");
+  renderApp(
+    await CollectorBidsPage({ params: Promise.resolve({ address: bidder }) }),
+  );
+  expect(screen.getByRole("heading", { name: "0x0000...0001" })).toBeVisible();
+  await screen.findByText(/No bids recorded for this wallet/);
 });

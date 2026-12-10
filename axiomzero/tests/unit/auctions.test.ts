@@ -15,6 +15,7 @@ import {
   readAuctionSales,
   readBatch,
   readBidHistory,
+  readBidderHistory,
   readLot,
   readLotBids,
   readOpenLots,
@@ -379,6 +380,13 @@ describe("verified auction reads", () => {
     const { bids } = await readBidHistory(16);
     expect(bids).toHaveLength(1);
     expect(bids[0].hash).toBe(hash);
+    expect(mocks.client.getLogs.mock.calls[0][0].args).toEqual({ nftId: 16n });
+    const wallet = await readBidderHistory(holder);
+    expect(wallet.bids[0].nftId).toBe(16n);
+    expect(wallet.nextBeforeBlock).toBeNull();
+    expect(mocks.client.getLogs.mock.calls[1][0].args).toEqual({
+      bidder: holder,
+    });
     const { sales } = await readAuctionSales(undefined, 16);
     expect(sales[0]).toMatchObject({
       tokenId: 16,
@@ -386,6 +394,7 @@ describe("verified auction reads", () => {
       winner: holder,
     });
     expect(mocks.client.getLogs.mock.calls.map(([c]) => c.event.name)).toEqual([
+      "AuctionBidPlaced",
       "AuctionBidPlaced",
       "AuctionSettled",
     ]);

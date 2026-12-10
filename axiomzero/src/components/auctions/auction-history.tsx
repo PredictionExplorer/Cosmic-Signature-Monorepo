@@ -42,7 +42,14 @@ export function AuctionHistory({ tokenId }: { tokenId: number }) {
           {bids.map((bid, index) => (
             <li key={`${bid.hash}-${bid.logIndex}`}>
               <div>
-                <strong title={bid.bidder}>{shortenAddress(bid.bidder)}</strong>
+                <strong title={bid.bidder}>
+                  <Link
+                    className={styles.textLink}
+                    href={`/auctions/collector/${bid.bidder}`}
+                  >
+                    {shortenAddress(bid.bidder)}
+                  </Link>
+                </strong>
                 <span>
                   {numbered && (
                     <>
