@@ -146,12 +146,16 @@ export async function fetchChainSpecialAllocationSnapshot({
       blockNumber: block.number,
     });
 
+  // V4 merged the former enduranceChampionStartTimeStamp() /
+  // prevEnduranceChampionDuration() pair into chronoStartTimeStamp() (the
+  // contract maintains chronoStartTimeStamp == old start + old prev
+  // duration) and replaced the lastBidderAddress storage getter with the
+  // getLastBidderAddress() view derived from the bid history.
   const [
     champions,
     storedEnduranceChampionAddress,
     storedEnduranceChampionDuration,
-    enduranceChampionStartTimeStamp,
-    prevEnduranceChampionDuration,
+    chronoStartTimeStamp,
     storedChronoWarriorDuration,
     lastBidderAddress,
     lastCstBidderAddress,
@@ -160,10 +164,9 @@ export async function fetchChainSpecialAllocationSnapshot({
     read('tryGetCurrentChampions'),
     read('enduranceChampionAddress'),
     read('enduranceChampionDuration'),
-    read('enduranceChampionStartTimeStamp'),
-    read('prevEnduranceChampionDuration'),
+    read('chronoStartTimeStamp'),
     read('chronoWarriorDuration'),
-    read('lastBidderAddress'),
+    read('getLastBidderAddress'),
     read('lastCstBidderAddress'),
     read('roundNum'),
   ]);
@@ -191,13 +194,15 @@ export async function fetchChainSpecialAllocationSnapshot({
   // (internal/api/cosmicgame/contractstate/specialwinners.go): when the
   // current last bidder has out-held the stored endurance record,
   // tryGetCurrentChampions() recomputes the champion in memory, but the
-  // enduranceChampionStartTimeStamp() / prevEnduranceChampionDuration()
-  // storage getters still return the OLD anchor until the next bid commits
-  // the update. Mixing the live champion with that stale anchor made the
-  // Chrono-Warrior segment and its "is live" flag wrong after a live
-  // overtake, freezing the displayed run until the next bid.
-  const storedEnduranceStart = bigintToSafeNumber(enduranceChampionStartTimeStamp);
-  const storedPrevDuration = bigintToSafeNumber(prevEnduranceChampionDuration);
+  // chronoStartTimeStamp() storage getter still returns the OLD anchor
+  // until the next bid commits the update. Mixing the live champion with
+  // that stale anchor made the Chrono-Warrior segment and its "is live"
+  // flag wrong after a live overtake, freezing the displayed run until the
+  // next bid. The merged V4 anchor is carried in the former "start" slot
+  // with the "prev duration" slot pinned to 0, so the sum consumers use
+  // stays exact.
+  const storedEnduranceStart = bigintToSafeNumber(chronoStartTimeStamp);
+  const storedPrevDuration = typeof chronoStartTimeStamp === 'bigint' ? 0 : undefined;
   const storedEnduranceDurationNumber = bigintToSafeNumber(storedEnduranceChampionDuration);
   const storedEnduranceAddress = cleanAddress(storedEnduranceChampionAddress);
   const lastGestureTime = latestParticipantLastGestureTimeValue;

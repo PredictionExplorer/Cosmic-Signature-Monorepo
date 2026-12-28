@@ -139,10 +139,12 @@ describe('decoding what viem really throws for a gesture', () => {
   }
 
   it('names the custom error through the gesture ABI slice', () => {
+    // V4 slimmed the error to `UsedRandomWalkNft(uint256 randomWalkNftId)`
+    // (the V3 errStr field is gone).
     const err = gestureRevert(
       pickGestureWriteAbi('bidWithEth', [-1n, '', 0n]),
       'UsedRandomWalkNft',
-      ['Used.', 7n],
+      [7n],
     );
     expect(getContractErrorDescriptor(err)).toEqual({
       key: 'gesture.contractErrors.usedRandomWalkNft',
@@ -166,8 +168,8 @@ describe('decoding what viem really throws for a gesture', () => {
     const functionOnly = pickGestureWriteAbi('bidWithEth', [-1n, '', 0n]).filter(
       (item) => item.type === 'function',
     );
+    // V4 shape: InsufficientReceivedBidAmount(uint256 bidPrice, uint256 receivedAmount).
     const err = gestureRevert(functionOnly, 'InsufficientReceivedBidAmount', [
-      'cost changed',
       1_500_000_000_000_000_000n,
       1_000_000_000_000_000_000n,
     ]);

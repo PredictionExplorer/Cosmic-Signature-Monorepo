@@ -98,11 +98,11 @@ export function isAbortOnlyError(error: unknown): boolean {
  * Maps `topic0` (keccak of the event signature) → event name for the watched
  * CosmicGame events, derived from the contract ABI.
  *
- * The merged V1+V2+V3 ABI carries multiple overloads for some events (e.g.
- * `BidPlaced` is 7-field on V1 and 9-field on V2/V3; `MainPrizeClaimed` gained
- * a field in V3), and each overload has a distinct `topic0`. Every overload is
- * mapped so the poller keeps working across contract upgrades without a
- * frontend release.
+ * The ABI is the V4 contract artifact, so each watched event currently has a
+ * single overload (V4's `MainPrizeClaimed` added `bidCstRewardAmount`, giving
+ * it a new `topic0`). Should a future ABI carry multiple overloads of an
+ * event, each distinct `topic0` is mapped, so the poller keeps working across
+ * contract upgrades without a frontend release.
  */
 export function buildEventTopicMap(): Map<string, WatchedCosmicEventName> {
   const map = new Map<string, WatchedCosmicEventName>();

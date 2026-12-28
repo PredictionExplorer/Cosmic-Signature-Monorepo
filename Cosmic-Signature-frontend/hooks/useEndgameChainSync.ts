@@ -49,7 +49,7 @@ export interface EndgameChainSyncResult {
 
 /**
  * Endgame synchronizer: in the final minute of a cycle (and briefly after the
- * deadline) reads `mainPrizeTime` / `lastBidderAddress` / `roundNum` plus the
+ * deadline) reads `mainPrizeTime` / `getLastBidderAddress` / `roundNum` plus the
  * latest block timestamp every second — tightening to 300ms around the
  * zero-cross itself — straight from the RPC nodes (see
  * lib/rpcRace — both nodes raced in parallel, backend/ETL bypassed), and

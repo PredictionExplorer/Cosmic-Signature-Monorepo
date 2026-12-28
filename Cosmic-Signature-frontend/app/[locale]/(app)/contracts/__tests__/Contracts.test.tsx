@@ -114,7 +114,7 @@ const contractReads = (overrides: Record<string, jest.Mock> = {}) => ({
     getBidCstRewardAmount: jest.fn().mockResolvedValue(100_000_000_000_000_000_000n),
     getCstDutchAuctionDurations: jest.fn().mockResolvedValue([43_200n, 10_800n]),
     getEthDutchAuctionDurations: jest.fn().mockResolvedValue([7_200n, 3_650_000n]),
-    cstDutchAuctionBeginningBidPrice: jest.fn().mockResolvedValue(400_000_000_000_000_000_000n),
+    cstDutchAuctionOpeningPrice: jest.fn().mockResolvedValue(400_000_000_000_000_000_000n),
     charityAddress: jest.fn().mockResolvedValue(protocolFacts.publicGoodsBeneficiary.address),
     ...overrides,
   },
@@ -336,7 +336,7 @@ describe('Contracts', () => {
     mockUseContractNoSigner.mockReturnValue(
       contractReads({
         getCstDutchAuctionDurations: readCst,
-        cstDutchAuctionBeginningBidPrice: readStart,
+        cstDutchAuctionOpeningPrice: readStart,
       }),
     );
     const { rerender } = render(<Contracts />);

@@ -71,17 +71,23 @@ afterEach(() => {
 describe('buildEventTopicMap', () => {
   it('derives a 32-byte selector for every overload of each watched event', () => {
     const map = buildEventTopicMap();
-    // The merged V1+V2+V3 ABI has two overloads each for BidPlaced (7- and
-    // 9-field) and MainPrizeClaimed (6- and 7-field), so the map is larger
-    // than the watched-name list. Every watched name must be represented.
+    // The ABI is the V4 contract artifact alone, so each watched event has
+    // exactly one overload (BidPlaced is the 9-field V2+ shape and
+    // MainPrizeClaimed the 8-field V4 shape with bidCstRewardAmount). A
+    // fresh V4 deployment never emits the legacy signatures.
     expect(map.size).toBeGreaterThanOrEqual(WATCHED_COSMIC_EVENTS.length);
     expect(new Set(map.values())).toEqual(new Set(WATCHED_COSMIC_EVENTS));
     const gesturePlacedTopics = [...map.entries()].filter(([, name]) => name === 'BidPlaced');
-    expect(gesturePlacedTopics).toHaveLength(2);
+    expect(gesturePlacedTopics).toHaveLength(1);
     const allocationClaimedTopics = [...map.entries()].filter(
       ([, name]) => name === 'MainPrizeClaimed',
     );
-    expect(allocationClaimedTopics).toHaveLength(2);
+    expect(allocationClaimedTopics).toHaveLength(1);
+    // The V4 MainPrizeClaimed signature, pinned against the backend indexer
+    // (internal/indexer/cosmicgame/topics.go TopicPrizeClaimEventV4).
+    expect(allocationClaimedTopics[0][0]).toBe(
+      '0xa3dbd8c2412df63e0a7c2337bdff3481550647b2ad8936b1cc75a60a369b8063',
+    );
     for (const topic of map.keys()) {
       expect(topic).toMatch(/^0x[0-9a-f]{64}$/);
     }

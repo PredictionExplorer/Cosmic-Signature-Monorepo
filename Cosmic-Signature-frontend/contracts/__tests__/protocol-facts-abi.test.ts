@@ -41,13 +41,17 @@ describe('protocol facts <-> ABI binding', () => {
       'initialDurationUntilMainPrizeDivisor',
       'delayDurationBeforeRoundActivation',
       'roundActivationTime',
-      // Calibration Window mechanics.
+      // Calibration Window mechanics. V4 renamed the ETH ending divisor and
+      // the CST opening floor, and retired the stored CST window duration /
+      // change divisor: the window is now derived from the opening price and
+      // the price-decline multiplier.
       'ethDutchAuctionDurationDivisor',
-      'ethDutchAuctionEndingBidPriceDivisor',
+      'ethDutchAuctionEndingPriceDivisor',
       'ethBidPriceIncreaseDivisor',
-      'cstDutchAuctionDuration',
-      'cstDutchAuctionDurationChangeDivisor',
-      'cstDutchAuctionBeginningBidPriceMinLimit',
+      'getCstDutchAuctionDurations',
+      'cstDutchAuctionOpeningPrice',
+      'cstBidPriceDeclineMultiplier',
+      'cstDutchAuctionOpeningPriceMinLimit',
       // Dynamic Participation CST formula inputs.
       'bidCstRewardAmountMultiplier',
       'getBidCstRewardAmount',

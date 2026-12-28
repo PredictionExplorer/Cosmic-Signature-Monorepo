@@ -105,7 +105,7 @@ export const charityWalletAbi = [
     outputs: [],
     stateMutability: 'nonpayable',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CosmicDao
@@ -315,7 +315,12 @@ export const cosmicDaoAbi = [
   },
   {
     type: 'function',
-    inputs: [{ type: 'uint256' }, { type: 'uint8' }, { type: 'address' }, { type: 'bytes' }],
+    inputs: [
+      { type: 'uint256' },
+      { type: 'uint8' },
+      { type: 'address' },
+      { type: 'bytes' },
+    ],
     name: 'castVoteBySig',
     outputs: [{ type: 'uint256' }],
     stateMutability: 'nonpayable',
@@ -329,7 +334,12 @@ export const cosmicDaoAbi = [
   },
   {
     type: 'function',
-    inputs: [{ type: 'uint256' }, { type: 'uint8' }, { type: 'string' }, { type: 'bytes' }],
+    inputs: [
+      { type: 'uint256' },
+      { type: 'uint8' },
+      { type: 'string' },
+      { type: 'bytes' },
+    ],
     name: 'castVoteWithReasonAndParams',
     outputs: [{ type: 'uint256' }],
     stateMutability: 'nonpayable',
@@ -457,7 +467,12 @@ export const cosmicDaoAbi = [
   },
   {
     type: 'function',
-    inputs: [{ type: 'address' }, { type: 'address' }, { type: 'uint256' }, { type: 'bytes' }],
+    inputs: [
+      { type: 'address' },
+      { type: 'address' },
+      { type: 'uint256' },
+      { type: 'bytes' },
+    ],
     name: 'onERC721Received',
     outputs: [{ type: 'bytes4' }],
     stateMutability: 'nonpayable',
@@ -513,7 +528,12 @@ export const cosmicDaoAbi = [
   },
   {
     type: 'function',
-    inputs: [{ type: 'address[]' }, { type: 'uint256[]' }, { type: 'bytes[]' }, { type: 'string' }],
+    inputs: [
+      { type: 'address[]' },
+      { type: 'uint256[]' },
+      { type: 'bytes[]' },
+      { type: 'string' },
+    ],
     name: 'propose',
     outputs: [{ type: 'uint256' }],
     stateMutability: 'nonpayable',
@@ -635,7 +655,7 @@ export const cosmicDaoAbi = [
     outputs: [{ type: 'uint256' }],
     stateMutability: 'view',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CosmicGame
@@ -650,13 +670,20 @@ export const cosmicGameAbi = [
   },
   {
     type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'BidHasBeenPlacedInCurrentRound',
+    inputs: [
+      { name: 'bidCstRewardAmount', internalType: 'uint256', type: 'uint256' },
+      {
+        name: 'bidCstRewardAmountMinLimit',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'BidCstRewardAmountMinLimitNotReached',
   },
+  { type: 'error', inputs: [], name: 'BidHasBeenPlacedInCurrentRound' },
   {
     type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'nftAddress', internalType: 'contract IERC721', type: 'address' },
       { name: 'nftId', internalType: 'uint256', type: 'uint256' },
       { name: 'callerAddress', internalType: 'address', type: 'address' },
@@ -665,44 +692,26 @@ export const cosmicGameAbi = [
   },
   {
     type: 'error',
-    inputs: [{ name: 'implementation', internalType: 'address', type: 'address' }],
+    inputs: [
+      { name: 'implementation', internalType: 'address', type: 'address' },
+    ],
     name: 'ERC1967InvalidImplementation',
   },
   { type: 'error', inputs: [], name: 'ERC1967NonPayable' },
   { type: 'error', inputs: [], name: 'FailedCall' },
   {
     type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'FirstRound',
-  },
-  {
-    type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'destinationAddress', internalType: 'address', type: 'address' },
-      { name: 'amount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'FundTransferFailed',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'bidPrice', internalType: 'uint256', type: 'uint256' },
       { name: 'receivedAmount', internalType: 'uint256', type: 'uint256' },
     ],
     name: 'InsufficientReceivedBidAmount',
   },
   { type: 'error', inputs: [], name: 'InvalidInitialization' },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'InvalidOperationInCurrentState',
-  },
+  { type: 'error', inputs: [], name: 'InvalidOperationInCurrentState' },
   {
     type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'lastBidderAddress', internalType: 'address', type: 'address' },
       { name: 'beneficiaryAddress', internalType: 'address', type: 'address' },
       {
@@ -716,17 +725,12 @@ export const cosmicGameAbi = [
   {
     type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'mainPrizeTime', internalType: 'uint256', type: 'uint256' },
       { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
     ],
     name: 'MainPrizeEarlyClaim',
   },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'NoBidsPlacedInCurrentRound',
-  },
+  { type: 'error', inputs: [], name: 'NoBidsPlacedInCurrentRound' },
   { type: 'error', inputs: [], name: 'NotInitializing' },
   {
     type: 'error',
@@ -742,7 +746,6 @@ export const cosmicGameAbi = [
   {
     type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
       { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
     ],
@@ -751,7 +754,6 @@ export const cosmicGameAbi = [
   {
     type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
       { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
     ],
@@ -760,7 +762,6 @@ export const cosmicGameAbi = [
   {
     type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'messageLength', internalType: 'uint256', type: 'uint256' },
     ],
     name: 'TooLongBidMessage',
@@ -774,15 +775,9 @@ export const cosmicGameAbi = [
   {
     type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'randomWalkNftId', internalType: 'uint256', type: 'uint256' },
     ],
     name: 'UsedRandomWalkNft',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'WrongBidType',
   },
   {
     type: 'error',
@@ -792,15 +787,39 @@ export const cosmicGameAbi = [
   {
     type: 'event',
     anonymous: false,
+    inputs: [],
+    name: 'ArbGasInfoGetGasBacklogCallFailed',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [],
+    name: 'ArbGasInfoGetL1PricingUnitsSinceUpdateCallFailed',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [],
+    name: 'ArbSysArbBlockHashCallFailed',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [],
+    name: 'ArbSysArbBlockNumberCallFailed',
+  },
+  {
+    type: 'event',
+    anonymous: false,
     inputs: [
       {
-        name: 'errStr',
-        internalType: 'string',
-        type: 'string',
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
         indexed: false,
       },
     ],
-    name: 'ArbitrumError',
+    name: 'BidCstRewardAmountMultiplierChanged',
   },
   {
     type: 'event',
@@ -853,6 +872,18 @@ export const cosmicGameAbi = [
         name: 'message',
         internalType: 'string',
         type: 'string',
+        indexed: false,
+      },
+      {
+        name: 'bidCstRewardAmount',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+      {
+        name: 'cstBidPriceDeclineMultiplier',
+        internalType: 'uint256',
+        type: 'uint256',
         indexed: false,
       },
       {
@@ -996,7 +1027,7 @@ export const cosmicGameAbi = [
         indexed: false,
       },
     ],
-    name: 'CstDutchAuctionBeginningBidPriceMinLimitChanged',
+    name: 'CstBidPriceDeclineMultiplierChangeDivisorChanged',
   },
   {
     type: 'event',
@@ -1009,7 +1040,20 @@ export const cosmicGameAbi = [
         indexed: false,
       },
     ],
-    name: 'CstDutchAuctionDurationDivisorChanged',
+    name: 'CstBidPriceDeclineMultiplierChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'CstDutchAuctionOpeningPriceMinLimitChanged',
   },
   {
     type: 'event',
@@ -1023,19 +1067,6 @@ export const cosmicGameAbi = [
       },
     ],
     name: 'CstPrizeAmountChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstRewardAmountForBiddingChanged',
   },
   {
     type: 'event',
@@ -1187,7 +1218,26 @@ export const cosmicGameAbi = [
         indexed: false,
       },
     ],
-    name: 'EthDutchAuctionEndingBidPriceDivisorChanged',
+    name: 'EthDutchAuctionEndingPriceDivisorChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'charityAddress',
+        internalType: 'address',
+        type: 'address',
+        indexed: true,
+      },
+      {
+        name: 'amount',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'EthTransferToCharityFailed',
   },
   {
     type: 'event',
@@ -1207,31 +1257,6 @@ export const cosmicGameAbi = [
       },
     ],
     name: 'FirstBidPlacedInRound',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'errStr',
-        internalType: 'string',
-        type: 'string',
-        indexed: false,
-      },
-      {
-        name: 'destinationAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'FundTransferFailed',
   },
   {
     type: 'event',
@@ -1351,10 +1376,22 @@ export const cosmicGameAbi = [
         indexed: false,
       },
       {
-        name: 'prizeCosmicSignatureNftId',
+        name: 'bidCstRewardAmount',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+      {
+        name: 'prizeFirstCosmicSignatureNftId',
         internalType: 'uint256',
         type: 'uint256',
         indexed: true,
+      },
+      {
+        name: 'prizeNumCosmicSignatureNfts',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
       },
       {
         name: 'timeoutTimeToWithdrawSecondaryPrizes',
@@ -1364,6 +1401,19 @@ export const cosmicGameAbi = [
       },
     ],
     name: 'MainPrizeClaimed',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'MainPrizeNumCosmicSignatureNftsChanged',
   },
   {
     type: 'event',
@@ -1607,6 +1657,45 @@ export const cosmicGameAbi = [
     inputs: [
       {
         name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'RoundLateBidDurationDivisorChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'RoundLateBidPricePremiumAmountBaseMultiplierChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'RoundLateBidPricePremiumAmountExponentChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
         internalType: 'contract IStakingWalletCosmicSignatureNft',
         type: 'address',
         indexed: true,
@@ -1663,6 +1752,13 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [],
+    name: 'bidCstRewardAmountMultiplier',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
     name: 'bidMessageLengthMaxLimit',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -1670,8 +1766,13 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
+      { name: 'cstPriceMaxLimit_', internalType: 'uint256', type: 'uint256' },
       { name: 'message_', internalType: 'string', type: 'string' },
+      {
+        name: 'bidCstRewardAmountMinLimit_',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
     ],
     name: 'bidWithCst',
     outputs: [],
@@ -1680,8 +1781,13 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
+      { name: 'cstPriceMaxLimit_', internalType: 'uint256', type: 'uint256' },
       { name: 'message_', internalType: 'string', type: 'string' },
+      {
+        name: 'bidCstRewardAmountMinLimit_',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
       {
         name: 'nftAddress_',
         internalType: 'contract IERC721',
@@ -1696,8 +1802,13 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
+      { name: 'cstPriceMaxLimit_', internalType: 'uint256', type: 'uint256' },
       { name: 'message_', internalType: 'string', type: 'string' },
+      {
+        name: 'bidCstRewardAmountMinLimit_',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
       {
         name: 'tokenAddress_',
         internalType: 'contract IERC20',
@@ -1714,6 +1825,11 @@ export const cosmicGameAbi = [
     inputs: [
       { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
       { name: 'message_', internalType: 'string', type: 'string' },
+      {
+        name: 'bidCstRewardAmountMinLimit_',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
     ],
     name: 'bidWithEth',
     outputs: [],
@@ -1724,6 +1840,11 @@ export const cosmicGameAbi = [
     inputs: [
       { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
       { name: 'message_', internalType: 'string', type: 'string' },
+      {
+        name: 'bidCstRewardAmountMinLimit_',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
       {
         name: 'nftAddress_',
         internalType: 'contract IERC721',
@@ -1741,6 +1862,11 @@ export const cosmicGameAbi = [
       { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
       { name: 'message_', internalType: 'string', type: 'string' },
       {
+        name: 'bidCstRewardAmountMinLimit_',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
         name: 'tokenAddress_',
         internalType: 'contract IERC20',
         type: 'address',
@@ -1750,13 +1876,6 @@ export const cosmicGameAbi = [
     name: 'bidWithEthAndDonateToken',
     outputs: [],
     stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'roundNum', internalType: 'uint256', type: 'uint256' }],
-    name: 'bidderAddresses',
-    outputs: [{ name: 'numItems', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
   },
   {
     type: 'function',
@@ -1783,6 +1902,13 @@ export const cosmicGameAbi = [
     type: 'function',
     inputs: [],
     name: 'charityEthDonationAmountPercentage',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'chronoStartTimeStamp',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -1824,28 +1950,35 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningBidPrice',
+    name: 'cstBidPriceDeclineMultiplier',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningBidPriceMinLimit',
+    name: 'cstBidPriceDeclineMultiplierChangeDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningTimeStamp',
+    name: 'cstDutchAuctionOpeningPrice',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionDurationDivisor',
+    name: 'cstDutchAuctionOpeningPriceMinLimit',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'cstDutchAuctionOpeningTimeStamp',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -1853,13 +1986,6 @@ export const cosmicGameAbi = [
     type: 'function',
     inputs: [],
     name: 'cstPrizeAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstRewardAmountForBidding',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -1901,13 +2027,6 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'enduranceChampionStartTimeStamp',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'ethBidPriceIncreaseDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -1934,13 +2053,6 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'ethDutchAuctionBeginningBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'ethDutchAuctionDurationDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -1948,7 +2060,23 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'ethDutchAuctionEndingBidPriceDivisor',
+    name: 'ethDutchAuctionEndingPriceDivisor',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'getBidCstRewardAmount',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' },
+    ],
+    name: 'getBidCstRewardAmountAdvanced',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -1958,20 +2086,21 @@ export const cosmicGameAbi = [
       { name: 'roundNum_', internalType: 'uint256', type: 'uint256' },
       { name: 'bidIndex_', internalType: 'uint256', type: 'uint256' },
     ],
-    name: 'getBidderAddressAt',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'roundNum_', internalType: 'uint256', type: 'uint256' },
-      { name: 'bidderAddress_', internalType: 'address', type: 'address' },
-    ],
-    name: 'getBidderTotalSpentAmounts',
+    name: 'getBidInfoAt',
     outputs: [
-      { name: '', internalType: 'uint256', type: 'uint256' },
-      { name: '', internalType: 'uint256', type: 'uint256' },
+      {
+        name: '',
+        internalType: 'struct ICosmicSignatureGameStorage.BidInfo',
+        type: 'tuple',
+        components: [
+          { name: 'bidderAddress', internalType: 'address', type: 'address' },
+          {
+            name: 'raffleCumulativeWeight',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+        ],
+      },
     ],
     stateMutability: 'view',
   },
@@ -2039,7 +2168,9 @@ export const cosmicGameAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'ethBidPrice_', internalType: 'uint256', type: 'uint256' }],
+    inputs: [
+      { name: 'ethBidPrice_', internalType: 'uint256', type: 'uint256' },
+    ],
     name: 'getEthPlusRandomWalkNftBidPrice',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'pure',
@@ -2049,6 +2180,13 @@ export const cosmicGameAbi = [
     inputs: [],
     name: 'getInitialDurationUntilMainPrize',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'getLastBidderAddress',
+    outputs: [{ name: '', internalType: 'address', type: 'address' }],
     stateMutability: 'view',
   },
   {
@@ -2074,7 +2212,9 @@ export const cosmicGameAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
+    inputs: [
+      { name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' },
+    ],
     name: 'getNextCstBidPriceAdvanced',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -2088,7 +2228,9 @@ export const cosmicGameAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
+    inputs: [
+      { name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' },
+    ],
     name: 'getNextEthBidPriceAdvanced',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -2102,15 +2244,15 @@ export const cosmicGameAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'roundNum_', internalType: 'uint256', type: 'uint256' }],
-    name: 'getTotalNumBids',
+    inputs: [],
+    name: 'getRoundLateBidDuration',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'halveEthDutchAuctionEndingBidPrice',
+    name: 'halveEthDutchAuctionEndingPrice',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -2119,20 +2261,6 @@ export const cosmicGameAbi = [
     inputs: [],
     name: 'initialDurationUntilMainPrizeDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'ownerAddress_', internalType: 'address', type: 'address' }],
-    name: 'initialize',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'lastBidderAddress',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
     stateMutability: 'view',
   },
   {
@@ -2146,6 +2274,13 @@ export const cosmicGameAbi = [
     type: 'function',
     inputs: [],
     name: 'mainEthPrizeAmountPercentage',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'mainPrizeNumCosmicSignatureNfts',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -2194,7 +2329,7 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'nextRoundFirstCstDutchAuctionBeginningBidPrice',
+    name: 'nextRoundFirstCstDutchAuctionOpeningPrice',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -2249,15 +2384,10 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'prevEnduranceChampionDuration',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'prizesWallet',
-    outputs: [{ name: '', internalType: 'contract PrizesWallet', type: 'address' }],
+    outputs: [
+      { name: '', internalType: 'contract PrizesWalletV2', type: 'address' },
+    ],
     stateMutability: 'view',
   },
   {
@@ -2278,8 +2408,17 @@ export const cosmicGameAbi = [
     type: 'function',
     inputs: [],
     name: 'randomWalkNft',
-    outputs: [{ name: '', internalType: 'contract RandomWalkNFT', type: 'address' }],
+    outputs: [
+      { name: '', internalType: 'contract RandomWalkNFT', type: 'address' },
+    ],
     stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'reinitialize',
+    outputs: [],
+    stateMutability: 'nonpayable',
   },
   {
     type: 'function',
@@ -2298,9 +2437,62 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [],
+    name: 'roundLateBidDurationDivisor',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'roundLateBidPricePremiumAmountBaseMultiplier',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'roundLateBidPricePremiumAmountExponent',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
     name: 'roundNum',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'roundNum', internalType: 'uint256', type: 'uint256' }],
+    name: 'roundStats',
+    outputs: [
+      { name: 'numBids', internalType: 'uint256', type: 'uint256' },
+      { name: 'numCstBids', internalType: 'uint256', type: 'uint256' },
+      { name: 'totalSpentEthAmount', internalType: 'uint256', type: 'uint256' },
+      { name: 'totalSpentCstAmount', internalType: 'uint256', type: 'uint256' },
+      { name: 'maxEthBidPrice', internalType: 'uint256', type: 'uint256' },
+      { name: 'maxCstBidPrice', internalType: 'uint256', type: 'uint256' },
+      {
+        name: 'enduranceChampionDuration',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: 'chronoWarriorDuration',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      { name: 'flags', internalType: 'uint256', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setBidCstRewardAmountMultiplier',
+    outputs: [],
+    stateMutability: 'nonpayable',
   },
   {
     type: 'function',
@@ -2366,14 +2558,21 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstDutchAuctionBeginningBidPriceMinLimit',
+    name: 'setCstBidPriceDeclineMultiplier',
     outputs: [],
     stateMutability: 'nonpayable',
   },
   {
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstDutchAuctionDurationDivisor',
+    name: 'setCstBidPriceDeclineMultiplierChangeDivisor',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setCstDutchAuctionOpeningPriceMinLimit',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -2381,13 +2580,6 @@ export const cosmicGameAbi = [
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
     name: 'setCstPrizeAmount',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstRewardAmountForBidding',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -2422,7 +2614,7 @@ export const cosmicGameAbi = [
   {
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setEthDutchAuctionEndingBidPriceDivisor',
+    name: 'setEthDutchAuctionEndingPriceDivisor',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -2437,6 +2629,13 @@ export const cosmicGameAbi = [
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
     name: 'setMainEthPrizeAmountPercentage',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setMainPrizeNumCosmicSignatureNfts',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -2526,6 +2725,27 @@ export const cosmicGameAbi = [
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
     name: 'setRoundActivationTime',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setRoundLateBidDurationDivisor',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setRoundLateBidPricePremiumAmountBaseMultiplier',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setRoundLateBidPricePremiumAmountExponent',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -2661,684 +2881,7 @@ export const cosmicGameAbi = [
     stateMutability: 'view',
   },
   { type: 'receive', stateMutability: 'payable' },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'bidCstRewardAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'bidCstRewardAmountMultiplier',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getBidCstRewardAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
-    name: 'getBidCstRewardAmountAdvanced',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstDutchAuctionDuration',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstDutchAuctionDurationChangeDivisor',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'bidWithEth',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateNft',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateToken',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'bidWithCst',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateToken',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getRoundLateBidDuration',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'mainPrizeNumCosmicSignatureNfts',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'roundLateBidDurationDivisor',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'roundLateBidPricePremiumAmountBaseMultiplier',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'roundLateBidPricePremiumAmountExponent',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'lastBidderAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'paidEthPrice',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: false,
-      },
-      {
-        name: 'paidCstPrice',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: false,
-      },
-      {
-        name: 'randomWalkNftId',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: true,
-      },
-      {
-        name: 'message',
-        internalType: 'string',
-        type: 'string',
-        indexed: false,
-      },
-      {
-        name: 'bidCstRewardAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'cstBidPriceDeclineMultiplier',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'mainPrizeTime',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'BidPlaced',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'beneficiaryAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'ethPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeFirstCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'prizeNumCosmicSignatureNfts',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'timeoutTimeToWithdrawSecondaryPrizes',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'MainPrizeClaimed',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'bidCstRewardAmount', internalType: 'uint256', type: 'uint256' },
-      {
-        name: 'bidCstRewardAmountMinLimit',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'BidCstRewardAmountMinLimitNotReached',
-  },
-  { type: 'error', inputs: [], name: 'NotImplemented' },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'BidCstRewardAmountMultiplierChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstBidPriceDeclineMultiplierChangeDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstBidPriceDeclineMultiplierChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstDutchAuctionDurationChangeDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstDutchAuctionDurationChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'MainPrizeNumCosmicSignatureNftsChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'RoundLateBidDurationDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'RoundLateBidPricePremiumAmountBaseMultiplierChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'RoundLateBidPricePremiumAmountExponentChanged',
-  },
-  { type: 'fallback', stateMutability: 'payable' },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstBidPriceDeclineMultiplier',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstBidPriceDeclineMultiplierChangeDivisor',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'reinitialize',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setBidCstRewardAmountMultiplier',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstBidPriceDeclineMultiplier',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstBidPriceDeclineMultiplierChangeDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstDutchAuctionDuration',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstDutchAuctionDurationChangeDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setMainPrizeNumCosmicSignatureNfts',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setRoundLateBidDurationDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setRoundLateBidPricePremiumAmountBaseMultiplier',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setRoundLateBidPricePremiumAmountExponent',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'roundNum_', internalType: 'uint256', type: 'uint256' },
-      { name: 'bidIndex_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'getBidInfoAt',
-    outputs: [
-      {
-        name: '',
-        internalType: 'struct ICosmicSignatureGameStorage.BidInfo',
-        type: 'tuple',
-        components: [
-          { name: 'bidderAddress', internalType: 'address', type: 'address' },
-          {
-            name: 'raffleCumulativeWeight',
-            internalType: 'uint256',
-            type: 'uint256',
-          },
-        ],
-      },
-    ],
-    stateMutability: 'view',
-  },
-  { type: 'error', inputs: [], name: 'BidHasBeenPlacedInCurrentRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'nftAddress', internalType: 'contract IERC721', type: 'address' },
-      { name: 'nftId', internalType: 'uint256', type: 'uint256' },
-      { name: 'callerAddress', internalType: 'address', type: 'address' },
-    ],
-    name: 'CallerIsNotNftOwner',
-  },
-  { type: 'error', inputs: [], name: 'FirstRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'bidPrice', internalType: 'uint256', type: 'uint256' },
-      { name: 'receivedAmount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'InsufficientReceivedBidAmount',
-  },
-  { type: 'error', inputs: [], name: 'InvalidOperationInCurrentState' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'lastBidderAddress', internalType: 'address', type: 'address' },
-      { name: 'beneficiaryAddress', internalType: 'address', type: 'address' },
-      {
-        name: 'durationUntilOperationIsPermitted',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'MainPrizeClaimDenied',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'mainPrizeTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'MainPrizeEarlyClaim',
-  },
-  { type: 'error', inputs: [], name: 'NoBidsPlacedInCurrentRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsActive',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsInactive',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'messageLength', internalType: 'uint256', type: 'uint256' }],
-    name: 'TooLongBidMessage',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'randomWalkNftId', internalType: 'uint256', type: 'uint256' }],
-    name: 'UsedRandomWalkNft',
-  },
-  { type: 'error', inputs: [], name: 'WrongBidType' },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbGasInfoGetGasBacklogCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbGasInfoGetL1PricingUnitsSinceUpdateCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbSysArbBlockHashCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbSysArbBlockNumberCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'charityAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'EthTransferToCharityFailed',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'roundNum', internalType: 'uint256', type: 'uint256' }],
-    name: 'roundStats',
-    outputs: [
-      { name: 'numBids', internalType: 'uint256', type: 'uint256' },
-      { name: 'numCstBids', internalType: 'uint256', type: 'uint256' },
-      { name: 'totalSpentEthAmount', internalType: 'uint256', type: 'uint256' },
-      { name: 'totalSpentCstAmount', internalType: 'uint256', type: 'uint256' },
-      { name: 'maxEthBidPrice', internalType: 'uint256', type: 'uint256' },
-      { name: 'maxCstBidPrice', internalType: 'uint256', type: 'uint256' },
-      {
-        name: 'enduranceChampionDuration',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'chronoWarriorDuration',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      { name: 'flags', internalType: 'uint256', type: 'uint256' },
-    ],
-    stateMutability: 'view',
-  },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CosmicSignature
@@ -3859,7 +3402,7 @@ export const cosmicSignatureAbi = [
     outputs: [],
     stateMutability: 'nonpayable',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CosmicToken
@@ -4417,98 +3960,14 @@ export const cosmicTokenAbi = [
     outputs: [],
     stateMutability: 'nonpayable',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // EthDonations
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 export const ethDonationsAbi = [
-  { type: 'constructor', inputs: [], stateMutability: 'nonpayable' },
-  {
-    type: 'error',
-    inputs: [{ name: 'target', internalType: 'address', type: 'address' }],
-    name: 'AddressEmptyCode',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'BidHasBeenPlacedInCurrentRound',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'nftAddress', internalType: 'contract IERC721', type: 'address' },
-      { name: 'nftId', internalType: 'uint256', type: 'uint256' },
-      { name: 'callerAddress', internalType: 'address', type: 'address' },
-    ],
-    name: 'CallerIsNotNftOwner',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'implementation', internalType: 'address', type: 'address' }],
-    name: 'ERC1967InvalidImplementation',
-  },
-  { type: 'error', inputs: [], name: 'ERC1967NonPayable' },
-  { type: 'error', inputs: [], name: 'FailedCall' },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'FirstRound',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'destinationAddress', internalType: 'address', type: 'address' },
-      { name: 'amount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'FundTransferFailed',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'bidPrice', internalType: 'uint256', type: 'uint256' },
-      { name: 'receivedAmount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'InsufficientReceivedBidAmount',
-  },
   { type: 'error', inputs: [], name: 'InvalidInitialization' },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'InvalidOperationInCurrentState',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'lastBidderAddress', internalType: 'address', type: 'address' },
-      { name: 'beneficiaryAddress', internalType: 'address', type: 'address' },
-      {
-        name: 'durationUntilOperationIsPermitted',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'MainPrizeClaimDenied',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'mainPrizeTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'MainPrizeEarlyClaim',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'NoBidsPlacedInCurrentRound',
-  },
   { type: 'error', inputs: [], name: 'NotInitializing' },
   {
     type: 'error',
@@ -4521,374 +3980,6 @@ export const ethDonationsAbi = [
     name: 'OwnableUnauthorizedAccount',
   },
   { type: 'error', inputs: [], name: 'ReentrancyGuardReentrantCall' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsActive',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsInactive',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'messageLength', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'TooLongBidMessage',
-  },
-  { type: 'error', inputs: [], name: 'UUPSUnauthorizedCallContext' },
-  {
-    type: 'error',
-    inputs: [{ name: 'slot', internalType: 'bytes32', type: 'bytes32' }],
-    name: 'UUPSUnsupportedProxiableUUID',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'randomWalkNftId', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'UsedRandomWalkNft',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'WrongBidType',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'ZeroAddress',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'errStr',
-        internalType: 'string',
-        type: 'string',
-        indexed: false,
-      },
-    ],
-    name: 'ArbitrumError',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'BidMessageLengthMaxLimitChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'lastBidderAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'paidEthPrice',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: false,
-      },
-      {
-        name: 'paidCstPrice',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: false,
-      },
-      {
-        name: 'randomWalkNftId',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: true,
-      },
-      {
-        name: 'message',
-        internalType: 'string',
-        type: 'string',
-        indexed: false,
-      },
-      {
-        name: 'mainPrizeTime',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'BidPlaced',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'CharityAddressChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CharityEthDonationAmountPercentageChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'ChronoWarriorEthPrizeAmountPercentageChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'winnerIndex',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'chronoWarriorAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'ethPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'ChronoWarriorPrizePaid',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'contract ICosmicSignatureNft',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'CosmicSignatureNftAddressChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CosmicSignatureNftStakingTotalEthRewardAmountPercentageChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'contract ICosmicSignatureToken',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'CosmicSignatureTokenAddressChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstDutchAuctionBeginningBidPriceMinLimitChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstDutchAuctionDurationDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstPrizeAmountChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'CstRewardAmountForBiddingChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'DelayDurationBeforeRoundActivationChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'enduranceChampionAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'EnduranceChampionPrizePaid',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'EthBidPriceIncreaseDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'EthBidRefundAmountInGasToSwallowMaxLimitChanged',
-  },
   {
     type: 'event',
     anonymous: false,
@@ -4950,108 +4041,6 @@ export const ethDonationsAbi = [
     anonymous: false,
     inputs: [
       {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'EthDutchAuctionDurationDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'EthDutchAuctionEndingBidPriceDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'blockTimeStamp',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'FirstBidPlacedInRound',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'errStr',
-        internalType: 'string',
-        type: 'string',
-        indexed: false,
-      },
-      {
-        name: 'destinationAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'FundTransferFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'charityAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'FundsTransferredToCharity',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'InitialDurationUntilMainPrizeDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
         name: 'version',
         internalType: 'uint64',
         type: 'uint64',
@@ -5059,184 +4048,6 @@ export const ethDonationsAbi = [
       },
     ],
     name: 'Initialized',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'lastCstBidderAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'LastCstBidderPrizePaid',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'MainEthPrizeAmountPercentageChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'beneficiaryAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'ethPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'timeoutTimeToWithdrawSecondaryPrizes',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'MainPrizeClaimed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'MainPrizeTimeIncrementInMicroSecondsChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'MainPrizeTimeIncrementIncreaseDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'MarketingWalletAddressChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'MarketingWalletCstContributionAmountChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'NumRaffleCosmicSignatureNftsForBiddersChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'NumRaffleCosmicSignatureNftsForRandomWalkNftStakersChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'NumRaffleEthPrizesForBiddersChanged',
   },
   {
     type: 'event',
@@ -5258,188 +4069,10 @@ export const ethDonationsAbi = [
     name: 'OwnershipTransferred',
   },
   {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'contract IPrizesWallet',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'PrizesWalletAddressChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'RaffleTotalEthPrizeAmountForBiddersPercentageChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'winnerIndex',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'winnerAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'ethPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'RaffleWinnerBidderEthPrizeAllocated',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'winnerIsRandomWalkNftStaker',
-        internalType: 'bool',
-        type: 'bool',
-        indexed: false,
-      },
-      {
-        name: 'winnerIndex',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'winnerAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'RaffleWinnerPrizePaid',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'contract IRandomWalkNFT',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'RandomWalkNftAddressChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'RoundActivationTimeChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'contract IStakingWalletCosmicSignatureNft',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'StakingWalletCosmicSignatureNftAddressChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'contract IStakingWalletRandomWalkNft',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'StakingWalletRandomWalkNftAddressChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'TimeoutDurationToClaimMainPrizeChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'implementation',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'Upgraded',
-  },
-  {
     type: 'function',
     inputs: [],
-    name: 'UPGRADE_INTERFACE_VERSION',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
+    name: 'bidCstRewardAmountMultiplier',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
@@ -5447,97 +4080,6 @@ export const ethDonationsAbi = [
     inputs: [],
     name: 'bidMessageLengthMaxLimit',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-    ],
-    name: 'bidWithCst',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateToken',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-    ],
-    name: 'bidWithEth',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateNft',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateToken',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'roundNum', internalType: 'uint256', type: 'uint256' }],
-    name: 'bidderAddresses',
-    outputs: [{ name: 'numItems', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
@@ -5571,6 +4113,13 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
+    name: 'chronoStartTimeStamp',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
     name: 'chronoWarriorAddress',
     outputs: [{ name: '', internalType: 'address', type: 'address' }],
     stateMutability: 'view',
@@ -5592,13 +4141,6 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'claimMainPrize',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'cosmicSignatureNftStakingTotalEthRewardAmountPercentage',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -5606,28 +4148,35 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningBidPrice',
+    name: 'cstBidPriceDeclineMultiplier',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningBidPriceMinLimit',
+    name: 'cstBidPriceDeclineMultiplierChangeDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningTimeStamp',
+    name: 'cstDutchAuctionOpeningPrice',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionDurationDivisor',
+    name: 'cstDutchAuctionOpeningPriceMinLimit',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'cstDutchAuctionOpeningTimeStamp',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -5635,13 +4184,6 @@ export const ethDonationsAbi = [
     type: 'function',
     inputs: [],
     name: 'cstPrizeAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstRewardAmountForBidding',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -5683,13 +4225,6 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'enduranceChampionStartTimeStamp',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'ethBidPriceIncreaseDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -5716,13 +4251,6 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'ethDutchAuctionBeginningBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'ethDutchAuctionDurationDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -5730,191 +4258,15 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'ethDutchAuctionEndingBidPriceDivisor',
+    name: 'ethDutchAuctionEndingPriceDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'roundNum_', internalType: 'uint256', type: 'uint256' },
-      { name: 'bidIndex_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'getBidderAddressAt',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'roundNum_', internalType: 'uint256', type: 'uint256' },
-      { name: 'bidderAddress_', internalType: 'address', type: 'address' },
-    ],
-    name: 'getBidderTotalSpentAmounts',
-    outputs: [
-      { name: '', internalType: 'uint256', type: 'uint256' },
-      { name: '', internalType: 'uint256', type: 'uint256' },
-    ],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getCharityEthDonationAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getChronoWarriorEthPrizeAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getCosmicSignatureNftStakingTotalEthRewardAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getCstDutchAuctionDurations',
-    outputs: [
-      { name: '', internalType: 'uint256', type: 'uint256' },
-      { name: '', internalType: 'uint256', type: 'uint256' },
-    ],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getDurationElapsedSinceRoundActivation',
-    outputs: [{ name: '', internalType: 'int256', type: 'int256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getDurationUntilMainPrize',
-    outputs: [{ name: '', internalType: 'int256', type: 'int256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getDurationUntilRoundActivation',
-    outputs: [{ name: '', internalType: 'int256', type: 'int256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getEthDutchAuctionDurations',
-    outputs: [
-      { name: '', internalType: 'uint256', type: 'uint256' },
-      { name: '', internalType: 'int256', type: 'int256' },
-    ],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'ethBidPrice_', internalType: 'uint256', type: 'uint256' }],
-    name: 'getEthPlusRandomWalkNftBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'pure',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getInitialDurationUntilMainPrize',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getMainEthPrizeAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getMainPrizeTimeIncrement',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getNextCstBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
-    name: 'getNextCstBidPriceAdvanced',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getNextEthBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
-    name: 'getNextEthBidPriceAdvanced',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getRaffleTotalEthPrizeAmountForBidders',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'roundNum_', internalType: 'uint256', type: 'uint256' }],
-    name: 'getTotalNumBids',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'halveEthDutchAuctionEndingBidPrice',
-    outputs: [],
-    stateMutability: 'nonpayable',
   },
   {
     type: 'function',
     inputs: [],
     name: 'initialDurationUntilMainPrizeDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'ownerAddress_', internalType: 'address', type: 'address' }],
-    name: 'initialize',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'lastBidderAddress',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
     stateMutability: 'view',
   },
   {
@@ -5928,6 +4280,13 @@ export const ethDonationsAbi = [
     type: 'function',
     inputs: [],
     name: 'mainEthPrizeAmountPercentage',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'mainPrizeNumCosmicSignatureNfts',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -5976,7 +4335,7 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'nextRoundFirstCstDutchAuctionBeginningBidPrice',
+    name: 'nextRoundFirstCstDutchAuctionOpeningPrice',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -6031,22 +4390,10 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'prevEnduranceChampionDuration',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'prizesWallet',
-    outputs: [{ name: '', internalType: 'contract PrizesWallet', type: 'address' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'proxiableUUID',
-    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    outputs: [
+      { name: '', internalType: 'contract PrizesWalletV2', type: 'address' },
+    ],
     stateMutability: 'view',
   },
   {
@@ -6060,7 +4407,9 @@ export const ethDonationsAbi = [
     type: 'function',
     inputs: [],
     name: 'randomWalkNft',
-    outputs: [{ name: '', internalType: 'contract RandomWalkNFT', type: 'address' }],
+    outputs: [
+      { name: '', internalType: 'contract RandomWalkNFT', type: 'address' },
+    ],
     stateMutability: 'view',
   },
   {
@@ -6080,269 +4429,55 @@ export const ethDonationsAbi = [
   {
     type: 'function',
     inputs: [],
+    name: 'roundLateBidDurationDivisor',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'roundLateBidPricePremiumAmountBaseMultiplier',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'roundLateBidPricePremiumAmountExponent',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
     name: 'roundNum',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setBidMessageLengthMaxLimit',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'address', type: 'address' }],
-    name: 'setCharityAddress',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCharityEthDonationAmountPercentage',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setChronoWarriorEthPrizeAmountPercentage',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
+    inputs: [{ name: 'roundNum', internalType: 'uint256', type: 'uint256' }],
+    name: 'roundStats',
+    outputs: [
+      { name: 'numBids', internalType: 'uint256', type: 'uint256' },
+      { name: 'numCstBids', internalType: 'uint256', type: 'uint256' },
+      { name: 'totalSpentEthAmount', internalType: 'uint256', type: 'uint256' },
+      { name: 'totalSpentCstAmount', internalType: 'uint256', type: 'uint256' },
+      { name: 'maxEthBidPrice', internalType: 'uint256', type: 'uint256' },
+      { name: 'maxCstBidPrice', internalType: 'uint256', type: 'uint256' },
       {
-        name: 'newValue_',
-        internalType: 'contract ICosmicSignatureNft',
-        type: 'address',
+        name: 'enduranceChampionDuration',
+        internalType: 'uint256',
+        type: 'uint256',
       },
-    ],
-    name: 'setCosmicSignatureNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCosmicSignatureNftStakingTotalEthRewardAmountPercentage',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
       {
-        name: 'newValue_',
-        internalType: 'contract ICosmicSignatureToken',
-        type: 'address',
+        name: 'chronoWarriorDuration',
+        internalType: 'uint256',
+        type: 'uint256',
       },
+      { name: 'flags', internalType: 'uint256', type: 'uint256' },
     ],
-    name: 'setCosmicSignatureToken',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstDutchAuctionBeginningBidPriceMinLimit',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstDutchAuctionDurationDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstPrizeAmount',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstRewardAmountForBidding',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setDelayDurationBeforeRoundActivation',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setEthBidPriceIncreaseDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setEthBidRefundAmountInGasToSwallowMaxLimit',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setEthDutchAuctionDurationDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setEthDutchAuctionEndingBidPriceDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setInitialDurationUntilMainPrizeDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setMainEthPrizeAmountPercentage',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setMainPrizeTimeIncrementInMicroSeconds',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setMainPrizeTimeIncrementIncreaseDivisor',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'address', type: 'address' }],
-    name: 'setMarketingWallet',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setMarketingWalletCstContributionAmount',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setNumRaffleCosmicSignatureNftsForBidders',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setNumRaffleCosmicSignatureNftsForRandomWalkNftStakers',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setNumRaffleEthPrizesForBidders',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      {
-        name: 'newValue_',
-        internalType: 'contract IPrizesWallet',
-        type: 'address',
-      },
-    ],
-    name: 'setPrizesWallet',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setRaffleTotalEthPrizeAmountForBiddersPercentage',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      {
-        name: 'newValue_',
-        internalType: 'contract IRandomWalkNFT',
-        type: 'address',
-      },
-    ],
-    name: 'setRandomWalkNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setRoundActivationTime',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      {
-        name: 'newValue_',
-        internalType: 'contract IStakingWalletCosmicSignatureNft',
-        type: 'address',
-      },
-    ],
-    name: 'setStakingWalletCosmicSignatureNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      {
-        name: 'newValue_',
-        internalType: 'contract IStakingWalletRandomWalkNft',
-        type: 'address',
-      },
-    ],
-    name: 'setStakingWalletRandomWalkNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setTimeoutDurationToClaimMainPrize',
-    outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: 'view',
   },
   {
     type: 'function',
@@ -6399,319 +4534,12 @@ export const ethDonationsAbi = [
   },
   {
     type: 'function',
-    inputs: [],
-    name: 'tryGetCurrentChampions',
-    outputs: [
-      {
-        name: 'enduranceChampionAddress_',
-        internalType: 'address',
-        type: 'address',
-      },
-      {
-        name: 'enduranceChampionDuration_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'chronoWarriorAddress_',
-        internalType: 'address',
-        type: 'address',
-      },
-      {
-        name: 'chronoWarriorDuration_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'newImplementation', internalType: 'address', type: 'address' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
-    ],
-    name: 'upgradeToAndCall',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
     inputs: [{ name: 'nftId', internalType: 'uint256', type: 'uint256' }],
     name: 'usedRandomWalkNfts',
     outputs: [{ name: 'nftWasUsed', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
-  { type: 'receive', stateMutability: 'payable' },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'bidCstRewardAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'bidCstRewardAmountMultiplier',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getBidCstRewardAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
-    name: 'getBidCstRewardAmountAdvanced',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstDutchAuctionDuration',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstDutchAuctionDurationChangeDivisor',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'bidWithEth',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateNft',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateToken',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'bidWithCst',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateToken',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  { type: 'error', inputs: [], name: 'BidHasBeenPlacedInCurrentRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'nftAddress', internalType: 'contract IERC721', type: 'address' },
-      { name: 'nftId', internalType: 'uint256', type: 'uint256' },
-      { name: 'callerAddress', internalType: 'address', type: 'address' },
-    ],
-    name: 'CallerIsNotNftOwner',
-  },
-  { type: 'error', inputs: [], name: 'FirstRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'bidPrice', internalType: 'uint256', type: 'uint256' },
-      { name: 'receivedAmount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'InsufficientReceivedBidAmount',
-  },
-  { type: 'error', inputs: [], name: 'InvalidOperationInCurrentState' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'lastBidderAddress', internalType: 'address', type: 'address' },
-      { name: 'beneficiaryAddress', internalType: 'address', type: 'address' },
-      {
-        name: 'durationUntilOperationIsPermitted',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'MainPrizeClaimDenied',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'mainPrizeTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'MainPrizeEarlyClaim',
-  },
-  { type: 'error', inputs: [], name: 'NoBidsPlacedInCurrentRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsActive',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsInactive',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'messageLength', internalType: 'uint256', type: 'uint256' }],
-    name: 'TooLongBidMessage',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'randomWalkNftId', internalType: 'uint256', type: 'uint256' }],
-    name: 'UsedRandomWalkNft',
-  },
-  { type: 'error', inputs: [], name: 'WrongBidType' },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbGasInfoGetGasBacklogCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbGasInfoGetL1PricingUnitsSinceUpdateCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbSysArbBlockHashCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbSysArbBlockNumberCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'charityAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'EthTransferToCharityFailed',
-  },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // MarketingWallet
@@ -6892,7 +4720,7 @@ export const marketingWalletAbi = [
     outputs: [{ name: '', internalType: 'address', type: 'address' }],
     stateMutability: 'view',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // PrizesWallet
@@ -7265,7 +5093,9 @@ export const prizesWalletAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'indexes_', internalType: 'uint256[]', type: 'uint256[]' }],
+    inputs: [
+      { name: 'indexes_', internalType: 'uint256[]', type: 'uint256[]' },
+    ],
     name: 'claimManyDonatedNfts',
     outputs: [],
     stateMutability: 'nonpayable',
@@ -7513,7 +5343,9 @@ export const prizesWalletAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'roundNums_', internalType: 'uint256[]', type: 'uint256[]' }],
+    inputs: [
+      { name: 'roundNums_', internalType: 'uint256[]', type: 'uint256[]' },
+    ],
     name: 'withdrawEthMany',
     outputs: [],
     stateMutability: 'nonpayable',
@@ -7614,7 +5446,7 @@ export const prizesWalletAbi = [
     ],
     name: 'InvalidDonatedNftIndex',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // RandomWalkNft
@@ -8071,7 +5903,7 @@ export const randomWalkNftAbi = [
     outputs: [{ name: 'param0', type: 'uint256' }],
     stateMutability: 'view',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // StakingWalletCosmicSignatureNft
@@ -8439,21 +6271,27 @@ export const stakingWalletCosmicSignatureNftAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'charityAddress_', internalType: 'address', type: 'address' }],
+    inputs: [
+      { name: 'charityAddress_', internalType: 'address', type: 'address' },
+    ],
     name: 'tryPerformMaintenance',
     outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
     stateMutability: 'nonpayable',
   },
   {
     type: 'function',
-    inputs: [{ name: 'stakeActionId_', internalType: 'uint256', type: 'uint256' }],
+    inputs: [
+      { name: 'stakeActionId_', internalType: 'uint256', type: 'uint256' },
+    ],
     name: 'unstake',
     outputs: [],
     stateMutability: 'nonpayable',
   },
   {
     type: 'function',
-    inputs: [{ name: 'stakeActionIds_', internalType: 'uint256[]', type: 'uint256[]' }],
+    inputs: [
+      { name: 'stakeActionIds_', internalType: 'uint256[]', type: 'uint256[]' },
+    ],
     name: 'unstakeMany',
     outputs: [],
     stateMutability: 'nonpayable',
@@ -8465,7 +6303,7 @@ export const stakingWalletCosmicSignatureNftAbi = [
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // StakingWalletRandomWalkNft
@@ -8609,7 +6447,9 @@ export const stakingWalletRandomWalkNftAbi = [
     type: 'function',
     inputs: [],
     name: 'randomWalkNft',
-    outputs: [{ name: '', internalType: 'contract RandomWalkNFT', type: 'address' }],
+    outputs: [
+      { name: '', internalType: 'contract RandomWalkNFT', type: 'address' },
+    ],
     stateMutability: 'view',
   },
   {
@@ -8646,14 +6486,18 @@ export const stakingWalletRandomWalkNftAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'stakeActionId_', internalType: 'uint256', type: 'uint256' }],
+    inputs: [
+      { name: 'stakeActionId_', internalType: 'uint256', type: 'uint256' },
+    ],
     name: 'unstake',
     outputs: [],
     stateMutability: 'nonpayable',
   },
   {
     type: 'function',
-    inputs: [{ name: 'stakeActionIds_', internalType: 'uint256[]', type: 'uint256[]' }],
+    inputs: [
+      { name: 'stakeActionIds_', internalType: 'uint256[]', type: 'uint256[]' },
+    ],
     name: 'unstakeMany',
     outputs: [],
     stateMutability: 'nonpayable',
@@ -8665,98 +6509,15 @@ export const stakingWalletRandomWalkNftAbi = [
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
-] as const;
+] as const
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // SystemManagement
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 export const systemManagementAbi = [
-  { type: 'constructor', inputs: [], stateMutability: 'nonpayable' },
-  {
-    type: 'error',
-    inputs: [{ name: 'target', internalType: 'address', type: 'address' }],
-    name: 'AddressEmptyCode',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'BidHasBeenPlacedInCurrentRound',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'nftAddress', internalType: 'contract IERC721', type: 'address' },
-      { name: 'nftId', internalType: 'uint256', type: 'uint256' },
-      { name: 'callerAddress', internalType: 'address', type: 'address' },
-    ],
-    name: 'CallerIsNotNftOwner',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'implementation', internalType: 'address', type: 'address' }],
-    name: 'ERC1967InvalidImplementation',
-  },
-  { type: 'error', inputs: [], name: 'ERC1967NonPayable' },
-  { type: 'error', inputs: [], name: 'FailedCall' },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'FirstRound',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'destinationAddress', internalType: 'address', type: 'address' },
-      { name: 'amount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'FundTransferFailed',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'bidPrice', internalType: 'uint256', type: 'uint256' },
-      { name: 'receivedAmount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'InsufficientReceivedBidAmount',
-  },
+  { type: 'error', inputs: [], name: 'BidHasBeenPlacedInCurrentRound' },
   { type: 'error', inputs: [], name: 'InvalidInitialization' },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'InvalidOperationInCurrentState',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'lastBidderAddress', internalType: 'address', type: 'address' },
-      { name: 'beneficiaryAddress', internalType: 'address', type: 'address' },
-      {
-        name: 'durationUntilOperationIsPermitted',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'MainPrizeClaimDenied',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'mainPrizeTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'MainPrizeEarlyClaim',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'NoBidsPlacedInCurrentRound',
-  },
   { type: 'error', inputs: [], name: 'NotInitializing' },
   {
     type: 'error',
@@ -8768,51 +6529,13 @@ export const systemManagementAbi = [
     inputs: [{ name: 'account', internalType: 'address', type: 'address' }],
     name: 'OwnableUnauthorizedAccount',
   },
-  { type: 'error', inputs: [], name: 'ReentrancyGuardReentrantCall' },
   {
     type: 'error',
     inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
       { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
       { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
     ],
     name: 'RoundIsActive',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsInactive',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'messageLength', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'TooLongBidMessage',
-  },
-  { type: 'error', inputs: [], name: 'UUPSUnauthorizedCallContext' },
-  {
-    type: 'error',
-    inputs: [{ name: 'slot', internalType: 'bytes32', type: 'bytes32' }],
-    name: 'UUPSUnsupportedProxiableUUID',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'errStr', internalType: 'string', type: 'string' },
-      { name: 'randomWalkNftId', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'UsedRandomWalkNft',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'errStr', internalType: 'string', type: 'string' }],
-    name: 'WrongBidType',
   },
   {
     type: 'error',
@@ -8824,13 +6547,13 @@ export const systemManagementAbi = [
     anonymous: false,
     inputs: [
       {
-        name: 'errStr',
-        internalType: 'string',
-        type: 'string',
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
         indexed: false,
       },
     ],
-    name: 'ArbitrumError',
+    name: 'BidCstRewardAmountMultiplierChanged',
   },
   {
     type: 'event',
@@ -8844,55 +6567,6 @@ export const systemManagementAbi = [
       },
     ],
     name: 'BidMessageLengthMaxLimitChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'lastBidderAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'paidEthPrice',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: false,
-      },
-      {
-        name: 'paidCstPrice',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: false,
-      },
-      {
-        name: 'randomWalkNftId',
-        internalType: 'int256',
-        type: 'int256',
-        indexed: true,
-      },
-      {
-        name: 'message',
-        internalType: 'string',
-        type: 'string',
-        indexed: false,
-      },
-      {
-        name: 'mainPrizeTime',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'BidPlaced',
   },
   {
     type: 'event',
@@ -8932,49 +6606,6 @@ export const systemManagementAbi = [
       },
     ],
     name: 'ChronoWarriorEthPrizeAmountPercentageChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'winnerIndex',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'chronoWarriorAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'ethPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'ChronoWarriorPrizePaid',
   },
   {
     type: 'event',
@@ -9026,7 +6657,7 @@ export const systemManagementAbi = [
         indexed: false,
       },
     ],
-    name: 'CstDutchAuctionBeginningBidPriceMinLimitChanged',
+    name: 'CstBidPriceDeclineMultiplierChangeDivisorChanged',
   },
   {
     type: 'event',
@@ -9039,7 +6670,20 @@ export const systemManagementAbi = [
         indexed: false,
       },
     ],
-    name: 'CstDutchAuctionDurationDivisorChanged',
+    name: 'CstBidPriceDeclineMultiplierChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'CstDutchAuctionOpeningPriceMinLimitChanged',
   },
   {
     type: 'event',
@@ -9065,51 +6709,7 @@ export const systemManagementAbi = [
         indexed: false,
       },
     ],
-    name: 'CstRewardAmountForBiddingChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'newValue',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
     name: 'DelayDurationBeforeRoundActivationChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'enduranceChampionAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'EnduranceChampionPrizePaid',
   },
   {
     type: 'event',
@@ -9142,62 +6742,6 @@ export const systemManagementAbi = [
     anonymous: false,
     inputs: [
       {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'donorAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'EthDonated',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'donorAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'ethDonationWithInfoRecordIndex',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'EthDonatedWithInfo',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
         name: 'newValue',
         internalType: 'uint256',
         type: 'uint256',
@@ -9217,70 +6761,7 @@ export const systemManagementAbi = [
         indexed: false,
       },
     ],
-    name: 'EthDutchAuctionEndingBidPriceDivisorChanged',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'blockTimeStamp',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'FirstBidPlacedInRound',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'errStr',
-        internalType: 'string',
-        type: 'string',
-        indexed: false,
-      },
-      {
-        name: 'destinationAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'FundTransferFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'charityAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'FundsTransferredToCharity',
+    name: 'EthDutchAuctionEndingPriceDivisorChanged',
   },
   {
     type: 'event',
@@ -9313,37 +6794,6 @@ export const systemManagementAbi = [
     anonymous: false,
     inputs: [
       {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'lastCstBidderAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'LastCstBidderPrizePaid',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
         name: 'newValue',
         internalType: 'uint256',
         type: 'uint256',
@@ -9357,43 +6807,13 @@ export const systemManagementAbi = [
     anonymous: false,
     inputs: [
       {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'beneficiaryAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'ethPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'timeoutTimeToWithdrawSecondaryPrizes',
+        name: 'newValue',
         internalType: 'uint256',
         type: 'uint256',
         indexed: false,
       },
     ],
-    name: 'MainPrizeClaimed',
+    name: 'MainPrizeNumCosmicSignatureNftsChanged',
   },
   {
     type: 'event',
@@ -9536,80 +6956,6 @@ export const systemManagementAbi = [
     anonymous: false,
     inputs: [
       {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'winnerIndex',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'winnerAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'ethPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'RaffleWinnerBidderEthPrizeAllocated',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'roundNum',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-      {
-        name: 'winnerIsRandomWalkNftStaker',
-        internalType: 'bool',
-        type: 'bool',
-        indexed: false,
-      },
-      {
-        name: 'winnerIndex',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'winnerAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'cstPrizeAmount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-      {
-        name: 'prizeCosmicSignatureNftId',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: true,
-      },
-    ],
-    name: 'RaffleWinnerPrizePaid',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
         name: 'newValue',
         internalType: 'contract IRandomWalkNFT',
         type: 'address',
@@ -9630,6 +6976,45 @@ export const systemManagementAbi = [
       },
     ],
     name: 'RoundActivationTimeChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'RoundLateBidDurationDivisorChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'RoundLateBidPricePremiumAmountBaseMultiplierChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'newValue',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'RoundLateBidPricePremiumAmountExponentChanged',
   },
   {
     type: 'event',
@@ -9671,23 +7056,10 @@ export const systemManagementAbi = [
     name: 'TimeoutDurationToClaimMainPrizeChanged',
   },
   {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'implementation',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-    ],
-    name: 'Upgraded',
-  },
-  {
     type: 'function',
     inputs: [],
-    name: 'UPGRADE_INTERFACE_VERSION',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
+    name: 'bidCstRewardAmountMultiplier',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
@@ -9695,97 +7067,6 @@ export const systemManagementAbi = [
     inputs: [],
     name: 'bidMessageLengthMaxLimit',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-    ],
-    name: 'bidWithCst',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateToken',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-    ],
-    name: 'bidWithEth',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateNft',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateToken',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'roundNum', internalType: 'uint256', type: 'uint256' }],
-    name: 'bidderAddresses',
-    outputs: [{ name: 'numItems', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
@@ -9819,6 +7100,13 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
+    name: 'chronoStartTimeStamp',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
     name: 'chronoWarriorAddress',
     outputs: [{ name: '', internalType: 'address', type: 'address' }],
     stateMutability: 'view',
@@ -9840,13 +7128,6 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'claimMainPrize',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'cosmicSignatureNftStakingTotalEthRewardAmountPercentage',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -9854,28 +7135,35 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningBidPrice',
+    name: 'cstBidPriceDeclineMultiplier',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningBidPriceMinLimit',
+    name: 'cstBidPriceDeclineMultiplierChangeDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionBeginningTimeStamp',
+    name: 'cstDutchAuctionOpeningPrice',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'cstDutchAuctionDurationDivisor',
+    name: 'cstDutchAuctionOpeningPriceMinLimit',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'cstDutchAuctionOpeningTimeStamp',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -9889,30 +7177,9 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'cstRewardAmountForBidding',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'delayDurationBeforeRoundActivation',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'donateEth',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'data_', internalType: 'string', type: 'string' }],
-    name: 'donateEthWithInfo',
-    outputs: [],
-    stateMutability: 'payable',
   },
   {
     type: 'function',
@@ -9925,13 +7192,6 @@ export const systemManagementAbi = [
     type: 'function',
     inputs: [],
     name: 'enduranceChampionDuration',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'enduranceChampionStartTimeStamp',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -9964,13 +7224,6 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'ethDutchAuctionBeginningBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'ethDutchAuctionDurationDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -9978,62 +7231,8 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'ethDutchAuctionEndingBidPriceDivisor',
+    name: 'ethDutchAuctionEndingPriceDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'roundNum_', internalType: 'uint256', type: 'uint256' },
-      { name: 'bidIndex_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'getBidderAddressAt',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'roundNum_', internalType: 'uint256', type: 'uint256' },
-      { name: 'bidderAddress_', internalType: 'address', type: 'address' },
-    ],
-    name: 'getBidderTotalSpentAmounts',
-    outputs: [
-      { name: '', internalType: 'uint256', type: 'uint256' },
-      { name: '', internalType: 'uint256', type: 'uint256' },
-    ],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getCharityEthDonationAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getChronoWarriorEthPrizeAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getCosmicSignatureNftStakingTotalEthRewardAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getCstDutchAuctionDurations',
-    outputs: [
-      { name: '', internalType: 'uint256', type: 'uint256' },
-      { name: '', internalType: 'uint256', type: 'uint256' },
-    ],
     stateMutability: 'view',
   },
   {
@@ -10060,31 +7259,7 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'getEthDutchAuctionDurations',
-    outputs: [
-      { name: '', internalType: 'uint256', type: 'uint256' },
-      { name: '', internalType: 'int256', type: 'int256' },
-    ],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'ethBidPrice_', internalType: 'uint256', type: 'uint256' }],
-    name: 'getEthPlusRandomWalkNftBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'pure',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'getInitialDurationUntilMainPrize',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getMainEthPrizeAmount',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -10098,71 +7273,8 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'getNextCstBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
-    name: 'getNextCstBidPriceAdvanced',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getNextEthBidPrice',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
-    name: 'getNextEthBidPriceAdvanced',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getRaffleTotalEthPrizeAmountForBidders',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'roundNum_', internalType: 'uint256', type: 'uint256' }],
-    name: 'getTotalNumBids',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'halveEthDutchAuctionEndingBidPrice',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'initialDurationUntilMainPrizeDivisor',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'ownerAddress_', internalType: 'address', type: 'address' }],
-    name: 'initialize',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'lastBidderAddress',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
     stateMutability: 'view',
   },
   {
@@ -10176,6 +7288,13 @@ export const systemManagementAbi = [
     type: 'function',
     inputs: [],
     name: 'mainEthPrizeAmountPercentage',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'mainPrizeNumCosmicSignatureNfts',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -10224,7 +7343,7 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'nextRoundFirstCstDutchAuctionBeginningBidPrice',
+    name: 'nextRoundFirstCstDutchAuctionOpeningPrice',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -10239,13 +7358,6 @@ export const systemManagementAbi = [
         type: 'address',
       },
     ],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'numEthDonationWithInfoRecords',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
@@ -10279,22 +7391,10 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'prevEnduranceChampionDuration',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'prizesWallet',
-    outputs: [{ name: '', internalType: 'contract PrizesWallet', type: 'address' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'proxiableUUID',
-    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    outputs: [
+      { name: '', internalType: 'contract PrizesWalletV2', type: 'address' },
+    ],
     stateMutability: 'view',
   },
   {
@@ -10308,7 +7408,9 @@ export const systemManagementAbi = [
     type: 'function',
     inputs: [],
     name: 'randomWalkNft',
-    outputs: [{ name: '', internalType: 'contract RandomWalkNFT', type: 'address' }],
+    outputs: [
+      { name: '', internalType: 'contract RandomWalkNFT', type: 'address' },
+    ],
     stateMutability: 'view',
   },
   {
@@ -10328,9 +7430,62 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [],
+    name: 'roundLateBidDurationDivisor',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'roundLateBidPricePremiumAmountBaseMultiplier',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'roundLateBidPricePremiumAmountExponent',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
     name: 'roundNum',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'roundNum', internalType: 'uint256', type: 'uint256' }],
+    name: 'roundStats',
+    outputs: [
+      { name: 'numBids', internalType: 'uint256', type: 'uint256' },
+      { name: 'numCstBids', internalType: 'uint256', type: 'uint256' },
+      { name: 'totalSpentEthAmount', internalType: 'uint256', type: 'uint256' },
+      { name: 'totalSpentCstAmount', internalType: 'uint256', type: 'uint256' },
+      { name: 'maxEthBidPrice', internalType: 'uint256', type: 'uint256' },
+      { name: 'maxCstBidPrice', internalType: 'uint256', type: 'uint256' },
+      {
+        name: 'enduranceChampionDuration',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: 'chronoWarriorDuration',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      { name: 'flags', internalType: 'uint256', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setBidCstRewardAmountMultiplier',
+    outputs: [],
+    stateMutability: 'nonpayable',
   },
   {
     type: 'function',
@@ -10396,14 +7551,21 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstDutchAuctionBeginningBidPriceMinLimit',
+    name: 'setCstBidPriceDeclineMultiplier',
     outputs: [],
     stateMutability: 'nonpayable',
   },
   {
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstDutchAuctionDurationDivisor',
+    name: 'setCstBidPriceDeclineMultiplierChangeDivisor',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setCstDutchAuctionOpeningPriceMinLimit',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -10411,13 +7573,6 @@ export const systemManagementAbi = [
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
     name: 'setCstPrizeAmount',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setCstRewardAmountForBidding',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -10452,7 +7607,7 @@ export const systemManagementAbi = [
   {
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
-    name: 'setEthDutchAuctionEndingBidPriceDivisor',
+    name: 'setEthDutchAuctionEndingPriceDivisor',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -10467,6 +7622,13 @@ export const systemManagementAbi = [
     type: 'function',
     inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
     name: 'setMainEthPrizeAmountPercentage',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setMainPrizeNumCosmicSignatureNfts',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -10561,6 +7723,27 @@ export const systemManagementAbi = [
   },
   {
     type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setRoundLateBidDurationDivisor',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setRoundLateBidPricePremiumAmountBaseMultiplier',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'newValue_', internalType: 'uint256', type: 'uint256' }],
+    name: 'setRoundLateBidPricePremiumAmountExponent',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
     inputs: [
       {
         name: 'newValue_',
@@ -10647,316 +7830,9 @@ export const systemManagementAbi = [
   },
   {
     type: 'function',
-    inputs: [],
-    name: 'tryGetCurrentChampions',
-    outputs: [
-      {
-        name: 'enduranceChampionAddress_',
-        internalType: 'address',
-        type: 'address',
-      },
-      {
-        name: 'enduranceChampionDuration_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'chronoWarriorAddress_',
-        internalType: 'address',
-        type: 'address',
-      },
-      {
-        name: 'chronoWarriorDuration_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'newImplementation', internalType: 'address', type: 'address' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
-    ],
-    name: 'upgradeToAndCall',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
     inputs: [{ name: 'nftId', internalType: 'uint256', type: 'uint256' }],
     name: 'usedRandomWalkNfts',
     outputs: [{ name: 'nftWasUsed', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
-  { type: 'receive', stateMutability: 'payable' },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'bidCstRewardAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'bidCstRewardAmountMultiplier',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'getBidCstRewardAmount',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [{ name: 'currentTimeOffset_', internalType: 'int256', type: 'int256' }],
-    name: 'getBidCstRewardAmountAdvanced',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstDutchAuctionDuration',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'cstDutchAuctionDurationChangeDivisor',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'bidWithEth',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateNft',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'randomWalkNftId_', internalType: 'int256', type: 'int256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithEthAndDonateToken',
-    outputs: [],
-    stateMutability: 'payable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'bidWithCst',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'nftAddress_',
-        internalType: 'contract IERC721',
-        type: 'address',
-      },
-      { name: 'nftId_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateNft',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: 'priceMaxLimit_', internalType: 'uint256', type: 'uint256' },
-      { name: 'message_', internalType: 'string', type: 'string' },
-      {
-        name: 'bidCstRewardAmountMinLimit_',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: 'tokenAddress_',
-        internalType: 'contract IERC20',
-        type: 'address',
-      },
-      { name: 'amount_', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'bidWithCstAndDonateToken',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  { type: 'error', inputs: [], name: 'BidHasBeenPlacedInCurrentRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'nftAddress', internalType: 'contract IERC721', type: 'address' },
-      { name: 'nftId', internalType: 'uint256', type: 'uint256' },
-      { name: 'callerAddress', internalType: 'address', type: 'address' },
-    ],
-    name: 'CallerIsNotNftOwner',
-  },
-  { type: 'error', inputs: [], name: 'FirstRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'bidPrice', internalType: 'uint256', type: 'uint256' },
-      { name: 'receivedAmount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'InsufficientReceivedBidAmount',
-  },
-  { type: 'error', inputs: [], name: 'InvalidOperationInCurrentState' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'lastBidderAddress', internalType: 'address', type: 'address' },
-      { name: 'beneficiaryAddress', internalType: 'address', type: 'address' },
-      {
-        name: 'durationUntilOperationIsPermitted',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'MainPrizeClaimDenied',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'mainPrizeTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'MainPrizeEarlyClaim',
-  },
-  { type: 'error', inputs: [], name: 'NoBidsPlacedInCurrentRound' },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsActive',
-  },
-  {
-    type: 'error',
-    inputs: [
-      { name: 'roundActivationTime', internalType: 'uint256', type: 'uint256' },
-      { name: 'blockTimeStamp', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'RoundIsInactive',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'messageLength', internalType: 'uint256', type: 'uint256' }],
-    name: 'TooLongBidMessage',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'randomWalkNftId', internalType: 'uint256', type: 'uint256' }],
-    name: 'UsedRandomWalkNft',
-  },
-  { type: 'error', inputs: [], name: 'WrongBidType' },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbGasInfoGetGasBacklogCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbGasInfoGetL1PricingUnitsSinceUpdateCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbSysArbBlockHashCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [],
-    name: 'ArbSysArbBlockNumberCallFailed',
-  },
-  {
-    type: 'event',
-    anonymous: false,
-    inputs: [
-      {
-        name: 'charityAddress',
-        internalType: 'address',
-        type: 'address',
-        indexed: true,
-      },
-      {
-        name: 'amount',
-        internalType: 'uint256',
-        type: 'uint256',
-        indexed: false,
-      },
-    ],
-    name: 'EthTransferToCharityFailed',
-  },
-] as const;
+] as const

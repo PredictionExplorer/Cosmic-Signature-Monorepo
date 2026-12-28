@@ -19,7 +19,7 @@ import { rpcUrls } from '@/lib/serverRotation';
 export interface EndgameChainSample {
   /** Contract `mainPrizeTime()` — absolute deadline, epoch seconds. */
   mainPrizeTimeSec: number;
-  /** Contract `lastBidderAddress()`. */
+  /** Contract `getLastBidderAddress()` (V4 replaced the storage getter). */
   lastBidderAddress: string;
   /** Contract `roundNum()` — increments when the main prize is claimed. */
   roundNum: number;
@@ -61,7 +61,7 @@ function buildBatch(contractAddress: string): { payload: string; ids: BatchIds }
   });
   const payload = JSON.stringify([
     call(ids.mainPrizeTime, 'mainPrizeTime'),
-    call(ids.lastBidderAddress, 'lastBidderAddress'),
+    call(ids.lastBidderAddress, 'getLastBidderAddress'),
     call(ids.roundNum, 'roundNum'),
     {
       jsonrpc: '2.0',
@@ -114,7 +114,7 @@ function parseSample(items: JsonRpcResponseItem[], ids: BatchIds): EndgameChainS
   if (typeof timestampHex !== 'string') throw new Error('latest block missing timestamp');
   const latestParticipant = decodeFunctionResult({
     abi: cosmicGameAbi,
-    functionName: 'lastBidderAddress',
+    functionName: 'getLastBidderAddress',
     data: pick(items, ids.lastBidderAddress) as `0x${string}`,
   });
   return {

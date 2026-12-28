@@ -47,9 +47,8 @@ const gameAbi = parseAbi([
   'function mainPrizeTimeIncrementInMicroSeconds() view returns (uint256)',
   'function mainPrizeTimeIncrementIncreaseDivisor() view returns (uint256)',
   'function ethBidPriceIncreaseDivisor() view returns (uint256)',
-  'function ethDutchAuctionEndingBidPriceDivisor() view returns (uint256)',
-  'function cstDutchAuctionDurationChangeDivisor() view returns (uint256)',
-  'function cstDutchAuctionBeginningBidPriceMinLimit() view returns (uint256)',
+  'function ethDutchAuctionEndingPriceDivisor() view returns (uint256)',
+  'function cstDutchAuctionOpeningPriceMinLimit() view returns (uint256)',
   'function bidMessageLengthMaxLimit() view returns (uint256)',
   'function delayDurationBeforeRoundActivation() view returns (uint256)',
   'function roundNum() view returns (uint256)',
@@ -137,7 +136,6 @@ async function main(): Promise<void> {
     incrementDivisor,
     ethStepDivisor,
     ethFloorDivisor,
-    cstWindowDivisor,
     cstCeilingMinWei,
     messageMax,
     nextCycleDelay,
@@ -157,9 +155,8 @@ async function main(): Promise<void> {
     read<bigint>('mainPrizeTimeIncrementInMicroSeconds'),
     read<bigint>('mainPrizeTimeIncrementIncreaseDivisor'),
     read<bigint>('ethBidPriceIncreaseDivisor'),
-    read<bigint>('ethDutchAuctionEndingBidPriceDivisor'),
-    read<bigint>('cstDutchAuctionDurationChangeDivisor'),
-    read<bigint>('cstDutchAuctionBeginningBidPriceMinLimit'),
+    read<bigint>('ethDutchAuctionEndingPriceDivisor'),
+    read<bigint>('cstDutchAuctionOpeningPriceMinLimit'),
     read<bigint>('bidMessageLengthMaxLimit'),
     read<bigint>('delayDurationBeforeRoundActivation'),
     read<bigint>('roundNum'),
@@ -207,10 +204,13 @@ async function main(): Promise<void> {
     100n / ethStepDivisor,
   );
   check('ethCalibrationFloorDivisor', protocolFacts.ethCalibrationFloorDivisor, ethFloorDivisor);
-  check(
+  // V4 retired cstDutchAuctionDurationChangeDivisor: the CST Calibration
+  // Window is now derived on-chain from the opening price and the
+  // price-decline multiplier, so there is no divisor left to compare.
+  info(
     'cstCalibrationWindowChangeDivisor',
-    protocolFacts.cstCalibrationWindowChangeDivisor,
-    cstWindowDivisor,
+    'retired in V4 (window = opening price / decline multiplier)',
+    'n/a',
   );
   check(
     'cstCalibrationCeilingMinCst',

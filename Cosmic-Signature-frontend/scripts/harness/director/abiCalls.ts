@@ -161,7 +161,7 @@ export async function readFinalizationTime(world: World): Promise<bigint> {
 export async function readLastGestureAddress(world: World): Promise<Address> {
   return (await world.publicClient.readContract({
     ...game(world),
-    functionName: 'lastBidderAddress', // lexicon-allow-abi
+    functionName: 'getLastBidderAddress', // lexicon-allow-abi
   })) as Address;
 }
 

@@ -682,11 +682,12 @@ describe('useTxFlow — simulation', () => {
 
   it('stops a transaction the contract would reject: nothing is signed or mined', async () => {
     // The revert as the node returns it, against the game's real error
-    // definition: `UsedRandomWalkNft(string errStr, uint256 randomWalkNftId)`.
+    // definition: `UsedRandomWalkNft(uint256 randomWalkNftId)` (V4 dropped
+    // the errStr field).
     const data = encodeErrorResult({
       abi: cosmicGameAbi,
       errorName: 'UsedRandomWalkNft',
-      args: ['Already used.', 7n],
+      args: [7n],
     });
     mockSimulateContract.mockRejectedValue(
       Object.assign(new Error('execution reverted'), {

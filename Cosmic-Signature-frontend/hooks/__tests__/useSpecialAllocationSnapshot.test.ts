@@ -54,10 +54,10 @@ describe('harness role-source selection', () => {
 
 /**
  * Chain state at block timestamp 1000: stored endurance champion 0x1111
- * (start 700, duration 100, prev 0), stored chrono record 50. With the
- * default lastBidTimeStamp of 800 the last bidder 0x3333 has held for 200s,
- * out-holding the stored record of 100 — a live overtake, during which the
- * storage anchor getters are stale until the next bid commits.
+ * (duration 100, V4 merged anchor chronoStartTimeStamp 700), stored chrono
+ * record 50. With the default lastBidTimeStamp of 800 the last bidder 0x3333
+ * has held for 200s, out-holding the stored record of 100 — a live overtake,
+ * during which the storage anchor getter is stale until the next bid commits.
  */
 function mockPublicClient(returnedChronoDuration: bigint, lastBidTimeStamp: bigint = 800n) {
   return {
@@ -70,13 +70,13 @@ function mockPublicClient(returnedChronoDuration: bigint, lastBidTimeStamp: bigi
           return Promise.resolve(storedEndurance);
         case 'enduranceChampionDuration':
           return Promise.resolve(100n);
-        case 'enduranceChampionStartTimeStamp':
+        // V4 merged anchor: chronoStartTimeStamp == old endurance start
+        // (700) + old prev duration (0).
+        case 'chronoStartTimeStamp':
           return Promise.resolve(700n);
-        case 'prevEnduranceChampionDuration':
-          return Promise.resolve(0n);
         case 'chronoWarriorDuration':
           return Promise.resolve(50n);
-        case 'lastBidderAddress':
+        case 'getLastBidderAddress':
           return Promise.resolve(liveEndurance);
         case 'lastCstBidderAddress':
           return Promise.resolve(lastCst);

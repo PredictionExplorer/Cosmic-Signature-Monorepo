@@ -136,10 +136,12 @@ function useCalibrationWindowReads(
         guard(setEthWindow),
       );
       // The current CST window's own starting cost, not its lower bound.
+      // (V4 renamed cstDutchAuctionBeginningBidPrice to
+      // cstDutchAuctionOpeningPrice — same value, new selector.)
       void read(
-        'cstDutchAuctionBeginningBidPrice',
+        'cstDutchAuctionOpeningPrice',
         async () => {
-          const v = await contract.read.cstDutchAuctionBeginningBidPrice?.();
+          const v = await contract.read.cstDutchAuctionOpeningPrice?.();
           return typeof v === 'bigint' ? Number(formatEther(v)) : null;
         },
         guard(setCstStartingCost),
@@ -225,7 +227,7 @@ function LiveProtocolConfiguration({
         // gestures yet, the getter measures elapsed time from timestamp 0 and
         // returns an astronomical amount the contract never mints (a cycle's
         // first gesture mints no Participation CST) — show '--' instead.
-        const lastGesturer = (await contract.read.lastBidderAddress?.()) as string | undefined;
+        const lastGesturer = (await contract.read.getLastBidderAddress?.()) as string | undefined;
         if (lastGesturer === zeroAddress) {
           if (!cancelled) {
             setCstRewardPerBid(null);

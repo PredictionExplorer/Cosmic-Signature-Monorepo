@@ -34,13 +34,13 @@ describe('cosmicGameContractCompat', () => {
   });
 
   test('pickGestureWriteAbi selects overload by argument count', () => {
+    // The V4 ABI only carries the V2+ 3-argument gesture entrypoints (the
+    // 2-argument V1 overloads are gone), so the matching arg count yields a
+    // single-function slice and the V1 shape falls back to the full ABI.
     const v1 = pickGestureWriteAbi('bidWithEth', [-1n, 'hello']);
     const v2 = pickGestureWriteAbi('bidWithEth', [-1n, 'hello', 0n]);
-    // One function per slice (no overload ambiguity) plus every custom error,
-    // so viem can decode a revert against the ABI the write was made with.
-    expect(v1.filter((item) => item.type === 'function')).toHaveLength(1);
+    expect(v1.filter((item) => item.type === 'function').length).toBeGreaterThan(1);
     expect(v2.filter((item) => item.type === 'function')).toHaveLength(1);
-    expect((v1[0] as AbiFunction).inputs?.length).toBe(2);
     expect((v2[0] as AbiFunction).inputs?.length).toBe(3);
     const errorNames = v2.flatMap((item) => (item.type === 'error' ? [item.name] : []));
     expect(errorNames).toEqual(expect.arrayContaining(['UsedRandomWalkNft', 'TooLongBidMessage']));

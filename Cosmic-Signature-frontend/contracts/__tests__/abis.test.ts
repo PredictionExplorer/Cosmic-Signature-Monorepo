@@ -52,8 +52,12 @@ describe('generated ABI barrel', () => {
     expect(signatures).toContain('getBidCstRewardAmount()');
     expect(signatures).toContain('getBidCstRewardAmountAdvanced(int256)');
     expect(signatures).toContain('getCstDutchAuctionDurations()');
-    expect(signatures).toContain('cstDutchAuctionDuration()');
-    expect(signatures).toContain('cstDutchAuctionDurationChangeDivisor()');
+    // V4 retired the stored CST window duration and its change divisor: the
+    // window is derived from cstDutchAuctionOpeningPrice() /
+    // cstBidPriceDeclineMultiplier().
+    expect(signatures).not.toContain('cstDutchAuctionDuration()');
+    expect(signatures).not.toContain('cstDutchAuctionDurationChangeDivisor()');
+    expect(signatures).toContain('cstDutchAuctionOpeningPrice()');
     expect(signatures).toContain('bidWithCst(uint256,string,uint256)');
     expect(signatures).toContain('bidWithEth(int256,string,uint256)');
   });
@@ -82,15 +86,16 @@ describe('generated ABI barrel', () => {
       .filter((item) => item.type === 'error')
       .map((item) => (item as { name: string }).name);
     expect(errorNames).not.toContain('BidPlacedWithinCurrentSecond');
-    expect(errorNames).toContain('NotImplemented');
   });
 
-  it('exposes both BidPlaced overloads so the live refresh watcher matches V1 and V2/V3 topics', () => {
+  it('exposes the single V4 BidPlaced overload the live refresh watcher matches', () => {
+    // The ABI is now the V4 contract artifact alone (no merged V1 overload):
+    // a fresh V4 deployment only ever emits the 9-field signature.
     const bidPlaced = abis.cosmicGameAbi.filter(
       (item): item is AbiEvent => item.type === 'event' && item.name === 'BidPlaced',
     );
     const inputCounts = bidPlaced.map((e) => (e.inputs ?? []).length).sort();
-    expect(inputCounts).toEqual([7, 9]);
+    expect(inputCounts).toEqual([9]);
   });
 
   it('parses the human-readable CosmicDAO ABI into structured entries', () => {
