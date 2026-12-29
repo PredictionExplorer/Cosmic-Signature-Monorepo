@@ -29,6 +29,7 @@ import { useSignatureIndex } from '@/components/winnings/useSignatureIndex';
 import useCosmicGameContract from '@/hooks/useCosmicGameContract';
 import { useCSTInfo, useRoundInfo, useRoundList } from '@/hooks/useApiQuery';
 import { useFormat } from '@/hooks/useFormat';
+import { useHydrated } from '@/hooks/useHydrated';
 import { useNow } from '@/hooks/useNow';
 import { useActiveWeb3React } from '@/hooks/web3';
 import { AllocationIcon } from '@/lib/conceptIcons';
@@ -89,6 +90,7 @@ const AllocationFinalizedPage = ({
   seoSummary,
 }: AllocationFinalizedPageProps) => {
   const t = useTranslations('allocation');
+  const hydrated = useHydrated();
   const { account } = useActiveWeb3React();
 
   const { data: allocationInfo, isLoading, isError, error, refetch } = useRoundInfo(cycle ?? -1);
@@ -197,8 +199,12 @@ const AllocationFinalizedPage = ({
 
   // Congratulations belong to the participant who finalized: arriving from their own
   // finalization with the recipient's wallet connected. A shared or bookmarked success link,
-  // another wallet, or one still reconnecting reads the neutral record.
-  const congratulate = isClaimSuccess && sameAddress(account, allocationInfo.WinnerAddr);
+  // another wallet, or one still reconnecting reads the neutral record. Only the browser
+  // knows the wallet, so the choice waits for hydration: the server and the first client
+  // render agree on the neutral record, and the congratulations appear on the next render
+  // (otherwise React flags the <h1> text mismatch and regenerates the whole tree).
+  const congratulate =
+    hydrated && isClaimSuccess && sameAddress(account, allocationInfo.WinnerAddr);
 
   return (
     <PageShell variant="data" backdrop="signature">
