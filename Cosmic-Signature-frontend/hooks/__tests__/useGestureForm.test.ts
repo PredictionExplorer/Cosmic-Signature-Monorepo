@@ -1124,7 +1124,7 @@ describe('useGestureForm', () => {
         read: {
           ...mockContractObj.read,
           cstBidPriceDeclineMultiplier: jest.fn().mockResolvedValue(1n),
-          lastBidderAddress: jest.fn().mockResolvedValue('0x01'),
+          getLastBidderAddress: jest.fn().mockResolvedValue('0x01'),
           getDurationUntilMainPrize: jest.fn().mockResolvedValue(remaining),
           getRoundLateBidDuration: jest.fn().mockResolvedValue(60n),
           roundLateBidPricePremiumAmountBaseMultiplier: jest.fn().mockResolvedValue(1000n),

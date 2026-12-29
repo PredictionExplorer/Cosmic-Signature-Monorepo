@@ -872,8 +872,10 @@ export function useGestureForm({
     if (!cstRewardToPreviousGesturer) return null; // V1/V2: no late-gesture premium exists.
     try {
       const read = cosmicGameContract!.read;
-      // The premium only applies when the cycle has a last gesturer.
-      const lastGesturer = (await read.lastBidderAddress?.()) as string | undefined;
+      // The premium only applies when the cycle has a last gesturer. V4
+      // replaced the lastBidderAddress storage getter with the
+      // getLastBidderAddress() view derived from the bid history.
+      const lastGesturer = (await read.getLastBidderAddress?.()) as string | undefined;
       if (!lastGesturer || !lastGesturer.startsWith('0x') || BigInt(lastGesturer) === 0n) {
         return null;
       }
