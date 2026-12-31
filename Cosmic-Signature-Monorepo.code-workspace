@@ -1,0 +1,9 @@
+{
+	"folders": [
+		{ "name": "Root", "path": "." },
+		{ "path": "Cosmic-Signature" },
+		{ "path": "Cosmic-Signature-frontend" },
+		{ "path": "ChaosZero" },
+		{ "path": "axiomzero" }
+	]
+}

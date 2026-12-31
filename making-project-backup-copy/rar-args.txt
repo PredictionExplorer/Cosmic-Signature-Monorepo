@@ -1,0 +1,23 @@
+-r
+-x.git/*
+
+-xCosmic-Signature/artifacts/*
+-xCosmic-Signature/cache/*
+-xCosmic-Signature/codebase-snapshots/*
+
+# Comment-202505307 applies.
+-xCosmic-Signature/eslint/eslint-1-report.bak.txt
+-xCosmic-Signature/eslint/eslint-1-report.txt
+
+-xCosmic-Signature/node_modules/*
+# -xCosmic-Signature/package-lock.json
+
+-xaxiomzero/patches/*
+# todo-1 Exclude any other files?
+
+-xChaosZero/lib/*
+-xChaosZero/patches/*
+# todo-1 Exclude any other files?
+
+-xCosmic-Signature-frontend/patches/*
+# todo-1 Exclude any other files?
