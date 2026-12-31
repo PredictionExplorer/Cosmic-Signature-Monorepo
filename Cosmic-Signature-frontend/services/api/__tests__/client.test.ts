@@ -252,7 +252,6 @@ describe('apiCallRequired', () => {
   it.each([
     ['400', makeAxios400],
     ['403', makeAxios403],
-    ['404', makeAxios404],
     ['500', makeAxios500],
   ])('propagates a %s instead of a fallback, and reports it', async (_label, makeError) => {
     const original = makeError();
@@ -263,6 +262,20 @@ describe('apiCallRequired', () => {
     ).rejects.toThrow('Network response was not OK');
     expect(mockReportError).toHaveBeenCalledWith(original, 'apiCallRequired');
   });
+
+  it.each([
+    ['a 400 "record not found"', makeAxios400RecordNotFound],
+    ['a 404', makeAxios404],
+  ])(
+    'still rejects on %s, but does not report it: "no such record" is an answer, not a failure',
+    async (_label, makeError) => {
+      const rejection = await apiCallRequired(async () => {
+        throw makeError();
+      }).catch((error: unknown) => error);
+      expect(isRecordNotFound(rejection)).toBe(true);
+      expect(mockReportError).not.toHaveBeenCalled();
+    },
+  );
 
   it('propagates a network error with no response', async () => {
     await expect(

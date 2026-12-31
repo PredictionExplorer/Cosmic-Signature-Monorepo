@@ -580,17 +580,24 @@ export async function apiCall<T>(fn: () => Promise<T>, fallback: T): Promise<T> 
 }
 
 /**
- * Required read: nothing is swallowed. Every failure — including 400/403/404 —
- * rejects, so React Query reports `isError` and the page can show an error
- * state instead of rendering as though the data were empty.
+ * Required read: nothing is swallowed. Every failure rejects — including
+ * 400/403/404 — so React Query reports `isError` and the page can show an
+ * error state instead of rendering as though the data were empty.
+ *
+ * "No such record" answers (a 404, or the API's `400 record not found`)
+ * still reject but are not reported: they are answers, not failures, and
+ * pages test for them with `isRecordNotFound`.
  */
 export async function apiCallRequired<T>(fn: () => Promise<T>): Promise<T> {
   try {
     return await fn();
   } catch (err: unknown) {
     if (isCancellation(err)) throw err;
-    reportError(err, 'apiCallRequired');
-    throw toReadError(err);
+    const readError = toReadError(err);
+    if (!(readError instanceof ApiReadError && readError.recordNotFound)) {
+      reportError(err, 'apiCallRequired');
+    }
+    throw readError;
   }
 }
 
